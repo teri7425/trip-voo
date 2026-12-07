@@ -4,50 +4,62 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>스페인 가족여행 플래너</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231f4e79'/%3E%3Ccircle cx='74' cy='28' r='10' fill='%23ffc400'/%3E%3Cpolygon points='20,52 80,30 58,80 46,58' fill='white'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231f4e79'/%3E%3Ccircle cx='74' cy='28' r='10' fill='%23ffc400'/%3E%3Cpolygon points='20,52 80,30 58,80 46,58' fill='white'/%3E%3C/svg%3E">
-<meta name="theme-color" content="#1f4e79">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23c60b1e'/%3E%3Crect y='25' width='100' height='50' fill='%23ffc400'/%3E%3Cg fill='%237a0a14'%3E%3Cpolygon points='45,75 45,38 50,28 55,38 55,75'/%3E%3Cpolygon points='31,75 31,50 36,40 41,50 41,75'/%3E%3Cpolygon points='59,75 59,50 64,40 69,50 69,75'/%3E%3Cpolygon points='17,75 17,58 22,48 27,58 27,75'/%3E%3Cpolygon points='73,75 73,58 78,48 83,58 83,75'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23c60b1e'/%3E%3Crect y='25' width='100' height='50' fill='%23ffc400'/%3E%3Cg fill='%237a0a14'%3E%3Cpolygon points='45,75 45,38 50,28 55,38 55,75'/%3E%3Cpolygon points='31,75 31,50 36,40 41,50 41,75'/%3E%3Cpolygon points='59,75 59,50 64,40 69,50 69,75'/%3E%3Cpolygon points='17,75 17,58 22,48 27,58 27,75'/%3E%3Cpolygon points='73,75 73,58 78,48 83,58 83,75'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#051C2C">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#f4f5f7;color:#1c1e21;line-height:1.45}
-header{background:#1f4e79;color:#fff;padding:14px 16px 0;position:sticky;top:0;z-index:5}
-header h1{font-size:18px;margin:0 0 2px}
-header p{margin:0 0 10px;font-size:12px;opacity:.85}
-#tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px}
-#tabs button{flex:0 0 auto;border:0;border-radius:16px;padding:7px 12px;font-size:13px;background:#ffffff26;color:#fff;cursor:pointer}
-#tabs button.on{background:#fff;color:#1f4e79;font-weight:700}
-main{max-width:720px;margin:0 auto;padding:14px}
-.day h2{font-size:18px;margin:4px 0}
-.city{font-size:13px;color:#555;margin-bottom:8px}
-.warn{background:#fff4e0;border-left:4px solid #f0a020;padding:8px 10px;border-radius:6px;font-size:13px;margin:8px 0}
-.bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.btn{border:0;border-radius:8px;padding:9px 12px;font-size:13px;cursor:pointer;background:#1f4e79;color:#fff;text-decoration:none;display:inline-block}
-.btn.sub{background:#e4e8ee;color:#1c1e21}
-.slot{background:#fff;border-radius:12px;padding:12px;margin:10px 0;box-shadow:0 1px 2px #0001}
-.slot h3{font-size:14px;margin:0 0 8px;color:#1f4e79}
-.opt{display:flex;gap:8px;align-items:flex-start;padding:8px;border:2px solid #e4e8ee;border-radius:10px;margin:6px 0;cursor:pointer}
-.opt.on{border-color:#1f4e79;background:#eef4fb}
-.opt input{margin-top:4px}
+body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#fff;color:#051C2C;line-height:1.5}
+.top{padding:18px 18px 0;border-top:6px solid #051C2C;max-width:760px;margin:0 auto}
+.tag{font-size:11px;letter-spacing:.08em;color:#2251FF;font-weight:700}
+.top h1{font-family:Georgia,"Noto Serif KR","Times New Roman",serif;font-size:22px;line-height:1.3;margin:6px 0 4px;font-weight:700}
+.sub{font-size:12px;color:#5b6773;margin-bottom:12px}
+.tabsw{position:sticky;top:0;background:#fff;z-index:5;border-bottom:1px solid #d0d5db}
+#tabs{display:flex;gap:18px;overflow-x:auto;padding:0 18px;max-width:760px;margin:0 auto}
+#tabs button{flex:0 0 auto;background:none;border:0;border-bottom:3px solid transparent;padding:10px 0;font-size:13px;color:#5b6773;cursor:pointer;white-space:nowrap}
+#tabs button.on{color:#051C2C;border-bottom-color:#2251FF;font-weight:700}
+main{max-width:760px;margin:0 auto;padding:18px}
+.kicker{font-size:11px;letter-spacing:.08em;color:#5b6773;font-weight:700}
+h2.at{font-family:Georgia,"Noto Serif KR","Times New Roman",serif;font-size:21px;line-height:1.35;margin:6px 0 10px;font-weight:700}
+h3.sec{font-family:Georgia,"Noto Serif KR","Times New Roman",serif;font-size:16px;margin:22px 0 4px;padding-top:10px;border-top:2px solid #051C2C}
+.city{font-size:12px;color:#5b6773;margin-bottom:6px}
+.callout{border-left:3px solid #2251FF;background:#f3f6ff;padding:10px 12px;font-size:13px;margin:12px 0}
+.callout b{display:block;font-size:11px;letter-spacing:.06em;color:#2251FF;margin-bottom:2px}
+.row{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:12px 0;border-top:1px solid #d0d5db}
+.lab{font-size:12px;font-weight:700;color:#5b6773}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:7px 8px;margin:0 0 4px -8px;cursor:pointer}
+.opt.on{background:#f3f6ff;box-shadow:inset 3px 0 0 #2251FF}
+.opt input{margin-top:4px;accent-color:#2251FF}
 .opt .t{flex:1}
-.opt .n{font-weight:600;font-size:14px}
-.opt .d{font-size:12px;color:#555}
-.badge{font-size:11px;background:#1f4e79;color:#fff;border-radius:4px;padding:1px 5px;margin-right:4px}
-.badge.alt{background:#8a94a6}
-.badge.me{background:#2e8b57}
-.opt a{font-size:12px;white-space:nowrap}
-details{margin-top:6px}
-summary{font-size:12px;color:#1f4e79;cursor:pointer}
+.n{font-size:14px;font-weight:600}
+.d{font-size:12px;color:#5b6773}
+.tagx{font-size:10px;font-weight:700;letter-spacing:.04em;margin-right:6px;color:#2251FF}
+.tagx.alt{color:#8a94a0}
+.tagx.me{color:#0a7a4a}
+.opt a{font-size:12px;color:#2251FF;text-decoration:none;white-space:nowrap}
+details{margin-top:4px}
+summary{font-size:12px;color:#2251FF;cursor:pointer}
 .add{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.add input{flex:1 1 140px;padding:7px;border:1px solid #ccd;border-radius:6px;font-size:13px}
-footer{max-width:720px;margin:0 auto;padding:10px 14px 40px;font-size:12px;color:#666}
+.add input{flex:1 1 140px;padding:7px;border:1px solid #bfc6ce;font-size:13px;border-radius:0}
+.btn{border:1px solid #051C2C;background:#051C2C;color:#fff;padding:9px 14px;font-size:13px;text-decoration:none;display:inline-block;cursor:pointer;border-radius:0}
+.btn.sub{background:#fff;color:#051C2C}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 8px}
+th{text-align:left;font-size:11px;letter-spacing:.04em;color:#5b6773;border-bottom:2px solid #051C2C;padding:6px 8px 6px 0}
+td{border-bottom:1px solid #d0d5db;padding:8px 8px 8px 0;vertical-align:top}
+ul.key,ol.key{padding-left:18px;margin:8px 0;font-size:14px}
+ul.key li,ol.key li{margin:6px 0}
+.src{font-size:11px;color:#5b6773;margin-top:16px}
+footer{max-width:760px;margin:0 auto;padding:6px 18px 40px;font-size:11px;color:#5b6773}
 </style>
 </head>
 <body>
-<header>
-  <h1>스페인 가족여행 플래너</h1>
-  <p>12/25(금) 출발 ~ 1/2(토) 귀국 · 성인 2 + 중학생 1 · 바르셀로나 → 마드리드</p>
-  <div id="tabs"></div>
-</header>
+<div class="top">
+  <div class="tag">FAMILY TRIP · SPAIN 2026–27</div>
+  <h1>스페인 가족여행: 바르셀로나·마드리드 9일 일정안</h1>
+  <div class="sub">12/25(금) 출발 ~ 1/2(토) 귀국 · 성인 2 + 중학생 1</div>
+</div>
+<div class="tabsw"><div id="tabs"></div></div>
 <main id="main"></main>
 <footer>
   <div class="bar">
@@ -217,12 +229,24 @@ var DAYS = [
   ]}
 ];
 
+var HEADS = [
+ "도착일은 항공편에 따라 달라지므로 숙소는 접근이 쉬운 시내에 잡는 것이 안전하다",
+ "12/26은 사그라다 파밀리아가 14시까지라 가우디 일정을 오전에 몰아야 한다",
+ "구엘 공원과 그라시아를 하루로 묶어 이동 부담을 줄인다",
+ "구시가지와 해변은 도보 중심이라 바르셀로나 마지막 날에 적합하다",
+ "12/29 고속열차는 오전 편을 환불 가능 요금으로 예약해야 위험이 낮다",
+ "프라도와 베르나베우를 같은 날 배치해 성인과 중학생 취향을 모두 맞춘다",
+ "12/31은 프라도 단축 운영과 새해 행사 인파를 고려해 낮은 가볍게, 밤은 선택적으로 보낸다",
+ "1/1은 주요 시설이 휴관이라 산책과 예약 식사 중심으로 구성한다",
+ "귀국일은 공항 이동 시간만 확보하면 된다"
+];
+
 var KEY = "spainPlanV1";
 var state = {};
 try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
 state.sel = state.sel || {};
 state.custom = state.custom || {};
-var cur = 0;
+var cur = -1;
 
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -246,34 +270,66 @@ function routeUrl(di){
 
 function renderTabs(){
   var t = document.getElementById("tabs");
-  t.innerHTML = DAYS.map(function(d, i){ return '<button data-i="'+i+'" class="'+(i===cur?'on':'')+'">'+esc(d.date)+'</button>'; }).join("");
+  var h = '<button data-i="-1" class="'+(cur===-1?'on':'')+'">요약</button>';
+  h += DAYS.map(function(d, i){ return '<button data-i="'+i+'" class="'+(i===cur?'on':'')+'">'+esc(d.date)+'</button>'; }).join("");
+  t.innerHTML = h;
   Array.prototype.forEach.call(t.querySelectorAll("button"), function(b){
     b.onclick = function(){ cur = +b.getAttribute("data-i"); render(); window.scrollTo(0, 0); };
   });
 }
 
+function summaryHtml(){
+  var h = '<div class="kicker">EXECUTIVE SUMMARY</div>';
+  h += '<h2 class="at">두 도시를 깊게 보는 9일 일정이며, 연휴 휴관일을 피해 배치했다</h2>';
+  h += '<ul class="key">'
+    + '<li>바르셀로나 3박 후 고속열차로 마드리드 4박. 열차 이동은 1회로 줄였다.</li>'
+    + '<li>12/25·1/1 휴관과 12/26·12/31 단축 운영을 반영해 주요 관람은 12/26 오전(사그라다 파밀리아)과 12/30(프라도·베르나베우)에 배치했다.</li>'
+    + '<li>모든 장소는 추천 1곳과 대안 1~2곳을 함께 두었고, 최종 선택은 사용자가 한다.</li>'
+    + '<li>예산 약 1,000만 원(항공·숙소 포함)은 연말 항공권 가격을 확인한 뒤 검증이 필요하다.</li></ul>';
+  h += '<h3 class="sec">여행 개요</h3><table><tbody>'
+    + '<tr><td><b>기간</b></td><td>12/25(금) ~ 1/2(토), 9일</td></tr>'
+    + '<tr><td><b>인원</b></td><td>성인 2 + 중학생 1</td></tr>'
+    + '<tr><td><b>경로</b></td><td>바르셀로나 3박 → 마드리드 4박 (도착일에 따라 +1박)</td></tr>'
+    + '<tr><td><b>예산</b></td><td>약 1,000만 원 (항공·숙소 포함)</td></tr>'
+    + '<tr><td><b>정보 기준일</b></td><td>2026-12-07</td></tr></tbody></table>';
+  h += '<h3 class="sec">위험 요인과 대응</h3><table><thead><tr><th>구분</th><th>내용</th><th>대응</th></tr></thead><tbody>'
+    + '<tr><td>연휴 휴관·단축</td><td>12/25·1/1 프라도·베르나베우 휴관. 사그라다 파밀리아 12/26·1/1은 14시까지</td><td>휴관일에는 산책·야외·예약 식사 배치</td></tr>'
+    + '<tr><td>열차</td><td>바르셀로나~마드리드는 정상. 마드리드~안달루시아는 중단 중</td><td>오전 편·환불 가능 요금. 세비야 코스 제외</td></tr>'
+    + '<tr><td>새해 전야 인파</td><td>솔 광장은 선착순, 작년 수용 15,000명</td><td>대안으로 숙소 근처 식사와 포도 12알</td></tr>'
+    + '<tr><td>예산</td><td>연말 항공권이 높을 수 있음</td><td>항공 먼저 확정, 숙소는 중간 가격대</td></tr></tbody></table>';
+  h += '<h3 class="sec">다음 할 일</h3><ol class="key">'
+    + '<li>항공편 확정(도착일 확인)</li>'
+    + '<li>12/29 바르셀로나→마드리드 열차 예약</li>'
+    + '<li>사그라다 파밀리아, 구엘 공원, 베르나베우 투어 예약</li>'
+    + '<li>12/31 저녁 식당 예약</li></ol>';
+  h += '<div class="src">출처: 각 시설 공식 사이트, 식당 공지, 언론 보도(2026-12-07 확인). 영업·운행 정보는 출발 전 재확인 필요.</div>';
+  return h;
+}
+
 function render(){
   renderTabs();
+  var m = document.getElementById("main");
+  if (cur === -1) { m.innerHTML = summaryHtml(); return; }
   var d = DAYS[cur];
-  var h = '<div class="day"><h2>'+esc(d.date)+' · '+esc(d.title)+'</h2><div class="city">'+esc(d.city)+'</div>';
-  if (d.warn) h += '<div class="warn">'+esc(d.warn)+'</div>';
+  var h = '<div class="kicker">DAY '+(cur+1)+' · '+esc(d.date)+' · '+esc(d.city)+'</div>';
+  h += '<h2 class="at">'+esc(HEADS[cur] || d.title)+'</h2>';
+  if (d.warn) h += '<div class="callout"><b>KEY CONSIDERATION</b>'+esc(d.warn)+'</div>';
   var ru = routeUrl(cur);
-  h += '<div class="bar">' + (ru ? '<a class="btn" target="_blank" rel="noopener" href="'+esc(ru)+'">오늘 선택한 장소 지도로 보기</a>' : '') + '</div>';
+  h += '<div class="bar">' + (ru ? '<a class="btn" target="_blank" rel="noopener" href="'+esc(ru)+'">선택한 장소 하루 지도로 보기</a>' : '') + '</div>';
   d.slots.forEach(function(s, si){
     var os = opts(cur, si), sel = selIdx(cur, si);
-    h += '<div class="slot"><h3>'+esc(s.label)+'</h3>';
+    h += '<div class="row"><div class="lab">'+esc(s.label)+'</div><div>';
     os.forEach(function(o, oi){
-      var badge = o.custom ? '<span class="badge me">내가 추가</span>' : (oi === 0 ? '<span class="badge">추천</span>' : '<span class="badge alt">대안</span>');
+      var badge = o.custom ? '<span class="tagx me">추가</span>' : (oi === 0 ? '<span class="tagx">추천</span>' : '<span class="tagx alt">대안</span>');
       h += '<label class="opt'+(oi===sel?' on':'')+'"><input type="radio" name="s'+si+'" data-si="'+si+'" data-oi="'+oi+'"'+(oi===sel?' checked':'')+'>'
         + '<span class="t"><span class="n">'+badge+esc(o.n)+'</span><br><span class="d">'+esc(o.d || '')+'</span></span>'
-        + '<a target="_blank" rel="noopener" href="'+esc(mapUrl(o))+'">지도</a></label>';
+        + '<a target="_blank" rel="noopener" href="'+esc(mapUrl(o))+'">지도 ↗</a></label>';
     });
     h += '<details><summary>구글지도에서 찾은 곳 직접 추가</summary><div class="add">'
       + '<input placeholder="장소 이름" id="n'+si+'"><input placeholder="구글지도 링크(선택)" id="u'+si+'">'
-      + '<button class="btn sub" data-add="'+si+'">추가</button></div></details></div>';
+      + '<button class="btn sub" data-add="'+si+'">추가</button></div></details></div></div>';
   });
-  h += '</div>';
-  var m = document.getElementById("main");
+  h += '<div class="src">출처: 각 시설 공식 사이트, 식당 공지(2026-12-07 확인). 영업·운행 정보는 출발 전 재확인 필요.</div>';
   m.innerHTML = h;
   Array.prototype.forEach.call(m.querySelectorAll("input[type=radio]"), function(r){
     r.onchange = function(){ state.sel[cur+"-"+r.getAttribute("data-si")] = +r.getAttribute("data-oi"); save(); render(); };
@@ -294,23 +350,4 @@ function render(){
   });
 }
 
-document.getElementById("reset").onclick = function(){
-  if (confirm("선택과 직접 추가한 장소를 모두 지울까요?")) { state = {sel:{}, custom:{}}; save(); render(); }
-};
-document.getElementById("copy").onclick = function(){
-  var out = [];
-  DAYS.forEach(function(d, di){
-    out.push("[" + d.date + "] " + d.title);
-    d.slots.forEach(function(s, si){ var o = selected(di, si); out.push("- " + s.label + ": " + o.n + " " + mapUrl(o)); });
-    var r = routeUrl(di); if (r) out.push("- 하루 지도: " + r);
-    out.push("");
-  });
-  var txt = out.join("\n");
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(txt).then(function(){ alert("복사했어요."); }, function(){ prompt("복사해서 사용하세요", txt); });
-  } else { prompt("복사해서 사용하세요", txt); }
-};
-render();
-</script>
-</body>
-</html>
+document.getElementById("reset").onclick = fun
