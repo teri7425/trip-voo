@@ -350,4 +350,23 @@ function render(){
   });
 }
 
-document.getElementById("reset").onclick = fun
+document.getElementById("reset").onclick = function(){
+  if (confirm("선택과 직접 추가한 장소를 모두 지울까요?")) { state = {sel:{}, custom:{}}; save(); render(); }
+};
+document.getElementById("copy").onclick = function(){
+  var out = [];
+  DAYS.forEach(function(d, di){
+    out.push("[" + d.date + "] " + d.title);
+    d.slots.forEach(function(s, si){ var o = selected(di, si); out.push("- " + s.label + ": " + o.n + " " + mapUrl(o)); });
+    var r = routeUrl(di); if (r) out.push("- 하루 지도: " + r);
+    out.push("");
+  });
+  var txt = out.join("\n");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function(){ alert("복사했어요."); }, function(){ prompt("복사해서 사용하세요", txt); });
+  } else { prompt("복사해서 사용하세요", txt); }
+};
+render();
+</script>
+</body>
+</html>
