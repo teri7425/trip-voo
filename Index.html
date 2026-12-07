@@ -1,0 +1,315 @@
+```html
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>스페인 가족여행 플래너</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#f4f5f7;color:#1c1e21;line-height:1.45}
+header{background:#1f4e79;color:#fff;padding:14px 16px 0;position:sticky;top:0;z-index:5}
+header h1{font-size:18px;margin:0 0 2px}
+header p{margin:0 0 10px;font-size:12px;opacity:.85}
+#tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px}
+#tabs button{flex:0 0 auto;border:0;border-radius:16px;padding:7px 12px;font-size:13px;background:#ffffff26;color:#fff;cursor:pointer}
+#tabs button.on{background:#fff;color:#1f4e79;font-weight:700}
+main{max-width:720px;margin:0 auto;padding:14px}
+.day h2{font-size:18px;margin:4px 0}
+.city{font-size:13px;color:#555;margin-bottom:8px}
+.warn{background:#fff4e0;border-left:4px solid #f0a020;padding:8px 10px;border-radius:6px;font-size:13px;margin:8px 0}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.btn{border:0;border-radius:8px;padding:9px 12px;font-size:13px;cursor:pointer;background:#1f4e79;color:#fff;text-decoration:none;display:inline-block}
+.btn.sub{background:#e4e8ee;color:#1c1e21}
+.slot{background:#fff;border-radius:12px;padding:12px;margin:10px 0;box-shadow:0 1px 2px #0001}
+.slot h3{font-size:14px;margin:0 0 8px;color:#1f4e79}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:8px;border:2px solid #e4e8ee;border-radius:10px;margin:6px 0;cursor:pointer}
+.opt.on{border-color:#1f4e79;background:#eef4fb}
+.opt input{margin-top:4px}
+.opt .t{flex:1}
+.opt .n{font-weight:600;font-size:14px}
+.opt .d{font-size:12px;color:#555}
+.badge{font-size:11px;background:#1f4e79;color:#fff;border-radius:4px;padding:1px 5px;margin-right:4px}
+.badge.alt{background:#8a94a6}
+.badge.me{background:#2e8b57}
+.opt a{font-size:12px;white-space:nowrap}
+details{margin-top:6px}
+summary{font-size:12px;color:#1f4e79;cursor:pointer}
+.add{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.add input{flex:1 1 140px;padding:7px;border:1px solid #ccd;border-radius:6px;font-size:13px}
+footer{max-width:720px;margin:0 auto;padding:10px 14px 40px;font-size:12px;color:#666}
+</style>
+</head>
+<body>
+<header>
+  <h1>스페인 가족여행 플래너</h1>
+  <p>12/25(금) 출발 ~ 1/2(토) 귀국 · 성인 2 + 중학생 1 · 바르셀로나 → 마드리드</p>
+  <div id="tabs"></div>
+</header>
+<main id="main"></main>
+<footer>
+  <div class="bar">
+    <button class="btn sub" id="copy">선택한 일정 전체 복사</button>
+    <button class="btn sub" id="reset">선택 초기화</button>
+  </div>
+  <p>정보 기준일: 2026-12-07. 영업시간·휴무·열차 운행은 출발 전 구글지도와 공식 사이트에서 다시 확인하세요. 선택은 이 기기의 브라우저에만 저장돼요.</p>
+</footer>
+
+<script>
+var C_BCN = " Barcelona", C_MAD = " Madrid";
+var DAYS = [
+ {date:"12/25 (금)", city:"출발 · 바르셀로나 도착", title:"출발 / 공항에서 숙소로",
+  warn:"도착 날짜는 항공편에 따라 12/25 저녁 또는 12/26이에요. 항공편이 정해지면 일정을 하루 조정하세요.",
+  slots:[
+   {label:"공항 → 숙소", noRoute:true, opts:[
+     {n:"공항버스 (Aerobús)", d:"플라사 카탈루냐 방면. 짐이 많지 않을 때", q:"Aerobus Barcelona Placa Catalunya"},
+     {n:"택시", d:"짐이 많거나 3명이면 편함", q:"Barcelona El Prat Airport taxi"},
+     {n:"지하철 L9 Sud", d:"환승이 필요해서 짐이 많으면 불편", q:"Aeroport T1 metro Barcelona"}]},
+   {label:"숙소 지역", opts:[
+     {n:"에이샴플레(Eixample)", d:"도보·지하철 접근이 좋음", q:"Eixample Barcelona"},
+     {n:"고딕 지구 인근", d:"구시가지 중심. 밤에 소란스러울 수 있음", q:"Barri Gotic Barcelona"}]}
+  ]},
+ {date:"12/26 (토)", city:"바르셀로나", title:"가우디",
+  warn:"12/26은 카탈루냐 공휴일이라 상점이 많이 닫아요. 사그라다 파밀리아는 이 날 9:00~14:00만 열어요. 시간 지정 예약 필수.",
+  slots:[
+   {label:"오전", opts:[
+     {n:"사그라다 파밀리아", d:"9~14시. 오전 입장 예약", q:"Sagrada Familia"+C_BCN},
+     {n:"카사 바트요 외관", d:"파세이그 데 그라시아 산책과 함께", q:"Casa Batllo"+C_BCN}]},
+   {label:"점심", opts:[
+     {n:"Restaurant Gaudeix", d:"지중해식. 사그라다 파밀리아 도보권. 목록 평점 4.7", q:"Restaurant Gaudeix Av. de Gaudi 52"+C_BCN},
+     {n:"Can Nico", d:"큰 테이블 가족 식당. 연휴 메뉴 1인 89 €", q:"Can Nico Diagonal Napols"+C_BCN}]},
+   {label:"카페", opts:[
+     {n:"Cacao Sampaka", d:"초콜릿 카페", q:"Cacao Sampaka"+C_BCN},
+     {n:"Passeig de Gràcia 주변 카페", d:"구글지도에서 평점 보고 고르기", q:"cafe Passeig de Gracia"+C_BCN}]},
+   {label:"오후", opts:[
+     {n:"Passeig de Gràcia 산책", d:"쇼핑 거리와 건물 구경", q:"Passeig de Gracia"+C_BCN},
+     {n:"카사 밀라(라 페드레라)", d:"가우디 건축. 실내 관람", q:"Casa Mila La Pedrera"+C_BCN}]},
+   {label:"저녁", opts:[
+     {n:"Casa Muyo", d:"지중해식. 목록 평점 4.7", q:"Casa Muyo Consell de Cent 424"+C_BCN},
+     {n:"Patrón", d:"12/26 연휴 메뉴 운영(식당 공지)", q:"Patron restaurante Travessera de Gracia 44"+C_BCN}]}
+  ]},
+ {date:"12/27 (일)", city:"바르셀로나", title:"구엘 공원과 그라시아",
+  warn:"구엘 공원은 입장권 예약이 필요해요.",
+  slots:[
+   {label:"오전", opts:[
+     {n:"구엘 공원", d:"입장 시간 예약", q:"Park Guell"+C_BCN},
+     {n:"벙커 델 카르멜 전망대", d:"무료 전망. 구엘 공원 가까움", q:"Bunkers del Carmel"+C_BCN}]},
+   {label:"점심", opts:[
+     {n:"Taberna del Cura", d:"그라시아 거리의 전통 메뉴", q:"Taberna del Cura Gran de Gracia"+C_BCN},
+     {n:"Patrón", d:"그라시아 지구", q:"Patron restaurante Travessera de Gracia 44"+C_BCN}]},
+   {label:"카페", opts:[
+     {n:"Granja La Pallaresa", d:"초콜릿과 추로스(영업일 확인)", q:"Granja La Pallaresa"+C_BCN},
+     {n:"그라시아 지구 카페", d:"구글지도에서 평점 보고 고르기", q:"cafe Gracia"+C_BCN}]},
+   {label:"오후", opts:[
+     {n:"그라시아 지구 산책", d:"작은 광장과 상점", q:"Gracia"+C_BCN},
+     {n:"카사 비센스", d:"가우디 초기작", q:"Casa Vicens"+C_BCN}]},
+   {label:"저녁", opts:[
+     {n:"Can Plaça", d:"목록 평점 4.7(리뷰 6,807)", q:"Can Placa Rambla de Catalunya 8"+C_BCN},
+     {n:"La Colosal", d:"타파스. 목록 평점 4.4", q:"La Colosal Rambla de Catalunya 23"+C_BCN}]}
+  ]},
+ {date:"12/28 (월)", city:"바르셀로나", title:"구시가지와 바다",
+  warn:"",
+  slots:[
+   {label:"오전", opts:[
+     {n:"고딕 지구", d:"골목과 대성당", q:"Barri Gotic"+C_BCN},
+     {n:"피카소 미술관", d:"비 오는 날 실내 대안", q:"Museu Picasso"+C_BCN}]},
+   {label:"점심", opts:[
+     {n:"보케리아 시장 Bar Pinotxo", d:"시장 안 유명 바(영업일 확인)", q:"Bar Pinotxo La Boqueria"+C_BCN},
+     {n:"Bodega Borràs", d:"카탈루냐 요리", q:"Bodega Borras"+C_BCN}]},
+   {label:"카페", opts:[
+     {n:"Cafè de l'Òpera", d:"람블라스의 오래된 카페", q:"Cafe de l'Opera"+C_BCN},
+     {n:"고딕 지구 카페", d:"구글지도에서 평점 보고 고르기", q:"cafe Barri Gotic"+C_BCN}]},
+   {label:"오후", opts:[
+     {n:"바르셀로네타 해변 산책", d:"바다 산책. 바람 불면 짧게", q:"Barceloneta Beach"+C_BCN},
+     {n:"시우타데야 공원", d:"공원 산책", q:"Parc de la Ciutadella"+C_BCN}]},
+   {label:"저녁", opts:[
+     {n:"La Lubina", d:"해산물. 목록 평점 4.5", q:"La Lubina Carrer de Viladomat 257"+C_BCN},
+     {n:"Can Plaça", d:"목록 평점 4.7", q:"Can Placa Rambla de Catalunya 8"+C_BCN}]},
+   {label:"야경", opts:[
+     {n:"몬주익 성 전망", d:"해 질 무렵 전망", q:"Montjuic Castle"+C_BCN},
+     {n:"벙커 델 카르멜", d:"무료 전망", q:"Bunkers del Carmel"+C_BCN}]}
+  ]},
+ {date:"12/29 (화)", city:"바르셀로나 → 마드리드", title:"고속열차 이동",
+  warn:"연말은 열차가 일찍 매진돼요. 오전 편으로 환불·변경 가능한 요금을 예약하세요. 마드리드~안달루시아(세비야) 고속열차는 중단 중이에요(바르셀로나~마드리드와는 무관).",
+  slots:[
+   {label:"이동 (약 2시간 30분)", opts:[
+     {n:"고속열차: 산츠역 → 아토차역", d:"Renfe, Iryo, Ouigo 중 선택", q:"Barcelona Sants Station"},
+     {n:"비행기", d:"수속 시간 포함하면 열차가 보통 더 편함", q:"Barcelona El Prat Airport"}]},
+   {label:"도착 후 숙소", opts:[
+     {n:"마드리드 아토차역에서 숙소", d:"지하철 또는 택시", q:"Madrid Atocha Station"}]},
+   {label:"오후", opts:[
+     {n:"레티로 공원", d:"가벼운 산책", q:"Retiro Park"+C_MAD},
+     {n:"그란비아 야경", d:"번화가 산책", q:"Gran Via"+C_MAD}]},
+   {label:"카페", opts:[
+     {n:"Café Gijón", d:"역사 깊은 카페", q:"Cafe Gijon"+C_MAD},
+     {n:"Café Comercial", d:"1887년 개업 카페", q:"Cafe Comercial"+C_MAD}]},
+   {label:"저녁", opts:[
+     {n:"Nunuka (조지아 요리)", d:"목록 평점 4.6(리뷰 2,156)", q:"Nunuka Georgian Restaurant Calle de la Libertad 13"+C_MAD},
+     {n:"Restaurante Ginger", d:"지중해식", q:"Restaurante Ginger Plaza del Angel 12"+C_MAD}]}
+  ]},
+ {date:"12/30 (수)", city:"마드리드", title:"미술관과 축구",
+  warn:"베르나베우 투어는 시간 지정 예약을 권해요.",
+  slots:[
+   {label:"오전", opts:[
+     {n:"프라도 미술관", d:"10~20시", q:"Museo del Prado"+C_MAD},
+     {n:"소피아 왕비 예술센터", d:"현대미술(게르니카)", q:"Museo Reina Sofia"+C_MAD}]},
+   {label:"점심", opts:[
+     {n:"Casa Alberto", d:"프라도 근처 전통 식당. 목록 평점 4.4", q:"Casa Alberto Calle de las Huertas 18"+C_MAD},
+     {n:"Botín", d:"오래된 유명 식당. 예약 필수", q:"Restaurante Botin"+C_MAD}]},
+   {label:"카페", opts:[
+     {n:"Café Comercial", d:"글로리에타 데 빌바오", q:"Cafe Comercial"+C_MAD},
+     {n:"Café Gijón", d:"레콜레토스", q:"Cafe Gijon"+C_MAD}]},
+   {label:"오후", opts:[
+     {n:"산티아고 베르나베우 투어", d:"중학생 취향. 박물관과 스타디움", q:"Santiago Bernabeu Stadium"+C_MAD},
+     {n:"티센 미술관", d:"실내 대안", q:"Museo Thyssen-Bornemisza"+C_MAD}]},
+   {label:"저녁", opts:[
+     {n:"Asador Real", d:"목록 평점 4.3", q:"Asador Real Plaza de Isabel II"+C_MAD},
+     {n:"La Primera", d:"그란비아. 목록 평점 4.3", q:"La Primera Gran Via 1"+C_MAD}]}
+  ]},
+ {date:"12/31 (목)", city:"마드리드", title:"송년",
+  warn:"프라도는 10~14시만 열어요. 푸에르타 델 솔 새해 행사는 무료·선착순이고 수용 인원이 제한돼요(작년 15,000명, 검문 후 입장). 올해 출입 규정은 12월 말 발표 예정이에요. 12/31 저녁은 특별 메뉴가 많아 미리 예약하세요.",
+  slots:[
+   {label:"오전", opts:[
+     {n:"왕궁 (15시까지)", d:"외관과 내부", q:"Royal Palace of Madrid"},
+     {n:"프라도 미술관 (10~14시)", d:"단축 운영", q:"Museo del Prado"+C_MAD}]},
+   {label:"점심", opts:[
+     {n:"산미겔 시장", d:"여러 가게에서 골라 먹기", q:"Mercado de San Miguel"+C_MAD},
+     {n:"Botín", d:"예약 필수", q:"Restaurante Botin"+C_MAD}]},
+   {label:"카페", opts:[
+     {n:"Café de Oriente", d:"왕궁 맞은편", q:"Cafe de Oriente"+C_MAD},
+     {n:"왕궁 주변 카페", d:"구글지도에서 평점 보고 고르기", q:"cafe near Royal Palace"+C_MAD}]},
+   {label:"오후", opts:[
+     {n:"마요르 광장", d:"산책", q:"Plaza Mayor"+C_MAD},
+     {n:"레티로 공원", d:"가벼운 산책", q:"Retiro Park"+C_MAD}]},
+   {label:"저녁 (새해 전야)", opts:[
+     {n:"숙소 근처 식당(예약)", d:"1~2주 전 예약 권장", q:"restaurant centro"+C_MAD},
+     {n:"Nunuka", d:"조지아 요리", q:"Nunuka Georgian Restaurant Calle de la Libertad 13"+C_MAD}]},
+   {label:"밤 (12시 종소리)", opts:[
+     {n:"푸에르타 델 솔", d:"포도 12알. 몇 시간 일찍 가야 함", q:"Puerta del Sol"+C_MAD},
+     {n:"숙소 근처에서 포도 12알", d:"인파가 부담스러울 때", q:"restaurant centro"+C_MAD}]}
+  ]},
+ {date:"1/1 (금)", city:"마드리드", title:"새해 휴일",
+  warn:"프라도, 왕궁, 베르나베우가 휴관이고 상점도 많이 닫아요. 식당은 예약하세요.",
+  slots:[
+   {label:"오전", opts:[
+     {n:"레티로 공원 크리스탈 궁전", d:"산책", q:"Palacio de Cristal Retiro"+C_MAD},
+     {n:"마요르 광장 산책", d:"가벼운 산책", q:"Plaza Mayor"+C_MAD}]},
+   {label:"점심", opts:[
+     {n:"Puerto Noble", d:"1/1 새해 점심 메뉴 1인 65 €(식당 공지)", q:"Puerto Noble restaurante"+C_MAD},
+     {n:"Papagena", d:"레알 극장 6층. 1/1 점심 특별 메뉴(식당 공지)", q:"Papagena restaurante Teatro Real"+C_MAD}]},
+   {label:"카페", opts:[
+     {n:"Chocolatería San Ginés", d:"추로스(1/1 영업 확인)", q:"Chocolateria San Gines"+C_MAD},
+     {n:"Café Gijón", d:"영업 확인", q:"Cafe Gijon"+C_MAD}]},
+   {label:"오후", opts:[
+     {n:"데보드 신전 일몰", d:"일몰 감상", q:"Templo de Debod"+C_MAD},
+     {n:"사바티니 정원", d:"왕궁 옆 정원", q:"Jardines de Sabatini"+C_MAD}]},
+   {label:"저녁", opts:[
+     {n:"Casa Alberto", d:"영업 확인", q:"Casa Alberto Calle de las Huertas 18"+C_MAD},
+     {n:"La Fonda de la Confianza", d:"1/1 새해 메뉴 1인 78 €(식당 공지)", q:"La Fonda de la Confianza"+C_MAD}]}
+  ]},
+ {date:"1/2 (토)", city:"귀국", title:"마드리드 → 인천",
+  warn:"인천 도착은 1/3 예정이에요.",
+  slots:[
+   {label:"공항 이동", opts:[
+     {n:"마드리드 바라하스 공항", d:"지하철, 공항버스, 택시 중 선택", q:"Madrid Barajas Airport"}]}
+  ]}
+];
+
+var KEY = "spainPlanV1";
+var state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
+state.sel = state.sel || {};
+state.custom = state.custom || {};
+var cur = 0;
+
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function opts(di, si){ return DAYS[di].slots[si].opts.concat(state.custom[di+"-"+si] || []); }
+function selIdx(di, si){ var i = state.sel[di+"-"+si]; var n = opts(di, si).length; return (i >= 0 && i < n) ? i : 0; }
+function selected(di, si){ return opts(di, si)[selIdx(di, si)]; }
+function mapUrl(o){ return o.u ? o.u : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(o.q || o.n); }
+function routeUrl(di){
+  var pts = [];
+  DAYS[di].slots.forEach(function(s, si){
+    if (s.noRoute) return;
+    var o = selected(di, si);
+    if (o) pts.push(o.q || o.n);
+  });
+  if (pts.length < 2) return pts.length ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(pts[0]) : "";
+  var mid = pts.slice(1, -1).slice(0, 9);
+  var url = "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(pts[0]) + "&destination=" + encodeURIComponent(pts[pts.length-1]) + "&travelmode=transit";
+  if (mid.length) url += "&waypoints=" + encodeURIComponent(mid.join("|"));
+  return url;
+}
+
+function renderTabs(){
+  var t = document.getElementById("tabs");
+  t.innerHTML = DAYS.map(function(d, i){ return '<button data-i="'+i+'" class="'+(i===cur?'on':'')+'">'+esc(d.date)+'</button>'; }).join("");
+  Array.prototype.forEach.call(t.querySelectorAll("button"), function(b){
+    b.onclick = function(){ cur = +b.getAttribute("data-i"); render(); window.scrollTo(0, 0); };
+  });
+}
+
+function render(){
+  renderTabs();
+  var d = DAYS[cur];
+  var h = '<div class="day"><h2>'+esc(d.date)+' · '+esc(d.title)+'</h2><div class="city">'+esc(d.city)+'</div>';
+  if (d.warn) h += '<div class="warn">'+esc(d.warn)+'</div>';
+  var ru = routeUrl(cur);
+  h += '<div class="bar">' + (ru ? '<a class="btn" target="_blank" rel="noopener" href="'+esc(ru)+'">오늘 선택한 장소 지도로 보기</a>' : '') + '</div>';
+  d.slots.forEach(function(s, si){
+    var os = opts(cur, si), sel = selIdx(cur, si);
+    h += '<div class="slot"><h3>'+esc(s.label)+'</h3>';
+    os.forEach(function(o, oi){
+      var badge = o.custom ? '<span class="badge me">내가 추가</span>' : (oi === 0 ? '<span class="badge">추천</span>' : '<span class="badge alt">대안</span>');
+      h += '<label class="opt'+(oi===sel?' on':'')+'"><input type="radio" name="s'+si+'" data-si="'+si+'" data-oi="'+oi+'"'+(oi===sel?' checked':'')+'>'
+        + '<span class="t"><span class="n">'+badge+esc(o.n)+'</span><br><span class="d">'+esc(o.d || '')+'</span></span>'
+        + '<a target="_blank" rel="noopener" href="'+esc(mapUrl(o))+'">지도</a></label>';
+    });
+    h += '<details><summary>구글지도에서 찾은 곳 직접 추가</summary><div class="add">'
+      + '<input placeholder="장소 이름" id="n'+si+'"><input placeholder="구글지도 링크(선택)" id="u'+si+'">'
+      + '<button class="btn sub" data-add="'+si+'">추가</button></div></details></div>';
+  });
+  h += '</div>';
+  var m = document.getElementById("main");
+  m.innerHTML = h;
+  Array.prototype.forEach.call(m.querySelectorAll("input[type=radio]"), function(r){
+    r.onchange = function(){ state.sel[cur+"-"+r.getAttribute("data-si")] = +r.getAttribute("data-oi"); save(); render(); };
+  });
+  Array.prototype.forEach.call(m.querySelectorAll("button[data-add]"), function(b){
+    b.onclick = function(){
+      var si = +b.getAttribute("data-add");
+      var n = document.getElementById("n"+si).value.trim();
+      var u = document.getElementById("u"+si).value.trim();
+      if (!n) { alert("장소 이름을 입력해 주세요."); return; }
+      if (u && !/^https:\/\//.test(u)) { alert("링크는 https:// 로 시작해야 해요."); return; }
+      var k = cur+"-"+si;
+      state.custom[k] = state.custom[k] || [];
+      state.custom[k].push({n:n, d:"직접 추가한 곳", q:n, u:u || "", custom:true});
+      state.sel[k] = opts(cur, si).length - 1;
+      save(); render();
+    };
+  });
+}
+
+document.getElementById("reset").onclick = function(){
+  if (confirm("선택과 직접 추가한 장소를 모두 지울까요?")) { state = {sel:{}, custom:{}}; save(); render(); }
+};
+document.getElementById("copy").onclick = function(){
+  var out = [];
+  DAYS.forEach(function(d, di){
+    out.push("[" + d.date + "] " + d.title);
+    d.slots.forEach(function(s, si){ var o = selected(di, si); out.push("- " + s.label + ": " + o.n + " " + mapUrl(o)); });
+    var r = routeUrl(di); if (r) out.push("- 하루 지도: " + r);
+    out.push("");
+  });
+  var txt = out.join("\n");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function(){ alert("복사했어요."); }, function(){ prompt("복사해서 사용하세요", txt); });
+  } else { prompt("복사해서 사용하세요", txt); }
+};
+render();
+</script>
+</body>
+</html>
+```
