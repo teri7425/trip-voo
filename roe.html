@@ -1,0 +1,67 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ROE 10년 검증기</title><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#051C2C;line-height:1.5;background:#fff}
+.top{border-top:6px solid #051C2C;padding:16px 16px 4px;max-width:760px;margin:0 auto}.k{font-size:11px;letter-spacing:.08em;color:#2251FF;font-weight:700}
+h1{font-family:Georgia,"Noto Serif KR",serif;font-size:21px;line-height:1.3;margin:6px 0}.m{font-size:12px;color:#5b6773;margin:6px 0}
+.w{background:#fff4e0;border-left:3px solid #f0a020;padding:8px 10px;font-size:12px;margin:10px 0}
+.ct{max-width:760px;margin:0 auto;padding:0 16px}.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0;font-size:13px}
+select,input[type=text]{padding:6px;border:1px solid #bfc6ce;border-radius:0;font-size:13px}input[type=text]{width:110px}
+.it{border-top:1px solid #d0d5db}.hd{display:flex;align-items:center;gap:8px;padding:10px 0;cursor:pointer}.l{flex:1;min-width:0;font-size:13px}.l span{color:#5b6773;font-size:12px}
+.sp{display:flex;align-items:flex-end;gap:2px;height:40px}.sp i{display:block;width:5px}.sc{width:42px;text-align:right;font-weight:700;font-size:15px}
+.b{display:inline-block;font-size:10px;font-weight:700;padding:1px 5px;margin:2px 4px 0 0;color:#fff}.b.r{background:#c0392b}.b.o{background:#d98a00}
+.dt{padding:0 0 12px;font-size:13px}table{border-collapse:collapse;width:100%;font-size:11px;text-align:center}th{text-align:left;color:#5b6773;font-weight:600}td,th{padding:3px 2px;border-bottom:1px solid #eef0f3}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.g p{margin:4px 0;font-size:12px}.bu{border-left:3px solid #2251FF;padding-left:8px}.be{border-left:3px solid #c0392b;padding-left:8px}
+a{color:#2251FF;font-size:12px}footer{max-width:760px;margin:0 auto;padding:12px 16px 40px;font-size:11px;color:#5b6773}</style></head><body>
+<div class="top"><div class="k">US EQUITIES · 10Y ROE CHECK</div><h1>ROE 10년 검증기: 높은 ROE가 진짜인지 먼저 확인한다</h1>
+<div class="m">미국 대형주 50개 · SEC 공시(2026-12-08 수집) · 금융업 제외</div>
+<div class="w">투자 권유가 아니라 후보를 점검하는 도구예요. 수익을 보장하지 않고, 판단과 책임은 본인에게 있어요. 데이터 오류가 있을 수 있으니 SEC 공시로 확인하세요.</div></div>
+<div class="ct"><div class="ctl"><label>ROE 기준 <select id="thr"><option value="10">10%</option><option value="15" selected>15%</option><option value="20">20%</option></select></label>
+<label>최소 <select id="miny"><option>6</option><option>7</option><option selected>8</option><option>9</option><option>10</option></select>년 이상</label>
+<label><input type="checkbox" id="hide"> 경고 종목 숨기기</label><input type="text" id="q" placeholder="종목 검색"><span class="m" id="cnt"></span></div>
+<p class="m">막대 = 최근 10년 ROE(파랑은 기준 이상). 오른쪽 숫자 = 기준 이상인 해 / 데이터가 있는 해. 종목을 누르면 상세가 열려요.</p><div id="list"></div></div>
+<footer>ROE = 순이익 / 연말 자기자본(SEC 10-K 기준). 자본이 0 이하이거나 80%를 넘는 해가 있으면 경고가 붙어요. 가격과 밸류에이션은 아직 없어요(2단계).</footer>
+<script>
+var D={"AAPL":{"n":"Apple","l":2026,"r":[36,56,61,88,150,197,156,165,152,118],"m":27.6,"v":3.6,"q":0},"MSFT":{"n":"Microsoft","l":2026,"r":[29,20,38,37,43,44,35,33,30,30],"m":40.3,"v":1.7,"q":0},"GOOGL":{"n":"Alphabet","l":2025,"r":[14,8,17,17,18,30,23,26,31,32],"m":32.8,"v":1.4,"q":0},"META":{"n":"Meta","l":2025,"r":[17,21,26,18,23,32,18,26,34,28],"m":30.1,"v":1.7,"q":0},"AMZN":{"n":"Amazon","l":2025,"r":[12,11,23,19,23,24,-2,15,21,19],"m":10.8,"v":2,"q":0},"NVDA":{"n":"Nvidia","l":2026,"r":[29,41,44,23,26,37,20,69,92,76],"m":55.6,"v":1.3,"q":0},"TXN":{"n":"Texas Instruments","l":2025,"r":[34,36,62,56,61,58,60,39,28,31],"m":28.3,"v":2.1,"q":0},"ADBE":{"n":"Adobe","l":2025,"r":[16,20,28,28,40,33,34,33,39,61],"m":30,"v":2.5,"q":0},"COST":{"n":"Costco","l":2026,"r":[25,24,24,22,29,28,25,31,28,26],"m":3,"v":2.5,"q":0},"WMT":{"n":"Walmart","l":2026,"r":[18,13,9,20,17,16,15,18,21,22],"m":3.1,"v":2.9,"q":0},"KO":{"n":"Coca-Cola","l":2025,"r":[28,7,38,47,40,42,40,41,43,41],"m":27.3,"v":3.3,"q":0},"PEP":{"n":"PepsiCo","l":2025,"r":[56,44,86,49,53,47,52,49,53,40],"m":8.8,"v":5.3,"q":0},"PG":{"n":"Procter & Gamble","l":2026,"r":[27,18,8,28,31,31,31,29,31,30],"m":18.4,"v":2.3,"q":0},"JNJ":{"n":"Johnson & Johnson","l":2025,"r":[22,2,26,25,null,23,28,46,20,33],"m":28.5,"v":2.4,"q":0},"LLY":{"n":"Eli Lilly","l":2025,"r":[20,-2,33,319,110,62,59,49,74,78],"m":31.7,"v":4.2,"q":0},"MRK":{"n":"Merck","l":2025,"r":[10,7,23,38,28,34,32,1,37,35],"m":28.1,"v":2.6,"q":0},"ABBV":{"n":"AbbVie","l":2025,"r":[128,104,-67,-96,35,75,69,47,129,-129],"m":6.9,"v":null,"q":3},"ABT":{"n":"Abbott","l":2025,"r":[7,2,8,12,14,20,19,15,28,13],"m":14.7,"v":1.7,"q":0},"TMO":{"n":"Thermo Fisher","l":2025,"r":[9,9,11,12,18,19,16,13,13,13],"m":15,"v":2.1,"q":0},"DHR":{"n":"Danaher","l":2025,"r":[11,9,9,10,9,14,14,9,8,7],"m":14.7,"v":1.6,"q":0},"UNP":{"n":"Union Pacific","l":2025,"r":[21,43,29,33,32,46,58,43,40,39],"m":29.1,"v":3.8,"q":0},"CAT":{"n":"Caterpillar","l":2025,"r":[0,6,44,42,20,39,42,53,55,42],"m":13.1,"v":4.6,"q":0},"DE":{"n":"Deere","l":2025,"r":[23,23,21,29,21,32,35,47,31,19],"m":11,"v":4.1,"q":0},"HON":{"n":"Honeywell","l":2025,"r":[25,9,37,33,27,30,30,36,31,34],"m":12.6,"v":5.3,"q":0},"LMT":{"n":"Lockheed Martin","l":2025,"r":[342,-231,362,199,114,58,62,101,84,75],"m":6.7,"v":8.9,"q":1},"GD":{"n":"General Dynamics","l":2025,"r":[25,25,28,25,20,18,18,16,17,16],"m":8,"v":2.2,"q":0},"NOC":{"n":"Northrop Grumman","l":2025,"r":[38,40,39,25,30,54,32,14,27,25],"m":10,"v":3.1,"q":0},"UPS":{"n":"UPS","l":2025,"r":[845,493,159,136,204,90,58,39,35,34],"m":6.3,"v":4.5,"q":0},"NKE":{"n":"Nike","l":2026,"r":[34,20,45,32,45,40,36,40,24,21],"m":6.7,"v":2.6,"q":0},"SBUX":{"n":"Starbucks","l":2026,"r":[53,386,-58,-12,-79,-38,-52,-50,-23,-33],"m":6.7,"v":null,"q":8},"MCD":{"n":"McDonalds","l":2025,"r":[-213,-159,-95,-73,-60,-164,-103,-180,-217,-478],"m":31.9,"v":null,"q":10},"HD":{"n":"Home Depot","l":2026,"r":[184,594,-592,-361,390,-969,1095,1450,223,110],"m":8.6,"v":8.2,"q":3},"LOW":{"n":"Lowes","l":2026,"r":[48,59,64,217,406,-175,-45,-51,-49,-67],"m":7.7,"v":null,"q":5},"TJX":{"n":"TJX","l":2026,"r":[51,51,61,55,2,55,55,61,58,54],"m":9.1,"v":3.5,"q":0},"ROST":{"n":"Ross Stores","l":2026,"r":[41,45,48,49,3,42,35,38,38,35],"m":9.4,"v":2.5,"q":0},"ORLY":{"n":"OReilly Auto","l":2025,"r":[64,174,375,350,1249,-3259,-205,-135,-174,-333],"m":14.3,"v":null,"q":5},"AZO":{"n":"AutoZone","l":2026,"r":[-90,-88,-94,-197,-121,-69,-58,-56,-73,-103],"m":12.6,"v":null,"q":10},"CL":{"n":"Colgate-Palmolive","l":2025,"r":[-1005,-3373,-2353,2023,363,356,445,378,1363,3948],"m":10.5,"v":302.4,"q":3},"KMB":{"n":"Kimberly-Clark","l":2025,"r":[-2124,362,-491,-6536,376,353,354,193,303,135],"m":12.3,"v":11.4,"q":3},"MDLZ":{"n":"Mondelez","l":2025,"r":[6,11,13,14,13,15,10,18,17,9],"m":6.4,"v":2.8,"q":0},"ADP":{"n":"ADP","l":2026,"r":[45,40,42,43,46,91,97,83,66,73],"m":20.1,"v":10.5,"q":0},"PAYX":{"n":"Paychex","l":2026,"r":[37,42,39,39,37,45,45,44,40,47],"m":27,"v":4.3,"q":0},"INTU":{"n":"Intuit","l":2026,"r":[58,47,42,36,21,13,14,16,20,24],"m":21.3,"v":1.9,"q":0},"CSCO":{"n":"Cisco","l":2026,"r":[15,0,35,30,26,30,28,23,22,26],"m":21,"v":2.6,"q":0},"ORCL":{"n":"Oracle","l":2026,"r":[18,8,51,84,262,-108,792,120,61,40],"m":25.4,"v":6.2,"q":1},"QCOM":{"n":"Qualcomm","l":2026,"r":[8,-615,89,86,91,72,34,39,26,45],"m":31.6,"v":2,"q":0},"AMAT":{"n":"Applied Materials","l":2025,"r":[23,37,44,33,34,48,54,42,38,34],"m":24.7,"v":1.8,"q":0},"LRCX":{"n":"Lam Research","l":2026,"r":[25,37,47,44,65,73,55,45,54,58],"m":31.3,"v":1.9,"q":0},"V":{"n":"Visa","l":2026,"r":[20,30,35,30,33,42,45,50,53,65],"m":51.2,"v":2.6,"q":0},"MA":{"n":"Mastercard","l":2025,"r":[72,72,109,138,100,119,158,162,199,193],"m":45.6,"v":7,"q":0}};
+var $=function(i){return document.getElementById(i)};
+var open={};
+function med(a){var b=a.filter(function(x){return x!==null}).sort(function(x,y){return x-y});return b.length?b[Math.floor(b.length/2)]:0}
+function calc(t,thr){
+ var d=D[t],v=d.r.filter(function(x){return x!==null}),n=v.length;
+ var ok=v.filter(function(x){return x>=thr}).length,mx=Math.max.apply(null,v),mn=Math.min.apply(null,v),md=med(d.r),last=d.r[9];
+ var red=[],org=[],bull=[],bear=[];
+ if(d.q>0){red.push("자본 0 이하인 해 "+d.q+"년");bear.push("자기자본이 0 이하인 해가 있어 그 해의 ROE는 해석할 수 없어요.")}
+ if(mx>80&&d.q===0){org.push("ROE 80% 초과");bear.push("ROE가 80%를 넘은 해가 있어요. 자사주 매입 등으로 자본이 작아져 부풀었을 수 있어요.")}
+ if(d.v!==null&&d.v>=5&&d.q===0){org.push("레버리지 "+d.v+"배");bear.push("자산이 자기자본의 "+d.v+"배예요. ROE가 빚 효과에 기대고 있을 수 있어요.")}
+ if(last!==null&&md>0&&last<md*0.6){org.push("최근 ROE 하락");bear.push("최근 ROE("+last+"%)가 10년 중간값("+md+"%)보다 많이 낮아요.")}
+ if(n<10){org.push("데이터 "+n+"년");bear.push("10년 중 "+(10-n)+"년은 데이터가 없어요.")}
+ if(d.m!==null&&d.m<8&&ok>=n-1&&d.q===0){bear.push("순이익률이 "+d.m+"%로 낮아요. ROE가 마진이 아니라 회전이나 레버리지에서 나올 수 있어요.")}
+ if(n>0&&ok>=Math.max(n-1,8)&&d.q===0)bull.push("10년 중 "+ok+"년 ROE "+thr+"% 이상, 꾸준한 편이에요.");
+ if(mn>=thr&&n>=8)bull.push("가장 낮은 해도 "+mn+"%로 기준 이상이에요.");
+ if(d.m!==null&&d.m>=20&&d.q===0)bull.push("순이익률 "+d.m+"%로 높아 마진이 ROE를 이끌어요.");
+ if(d.v!==null&&d.v<=3&&d.q===0)bull.push("자산/자본 "+d.v+"배로 빚 의존이 낮은 편이에요.");
+ if(!bull.length)bull.push("뚜렷한 낙관 근거가 규칙으로는 안 잡혀요.");
+ if(!bear.length)bear.push("규칙으로 잡히는 경고는 없어요. 그래도 아래 질문은 직접 확인하세요.");
+ return{t:t,d:d,n:n,ok:ok,mn:mn,md:md,red:red,org:org,bull:bull,bear:bear}
+}
+function render(){
+ var thr=+$("thr").value,minY=+$("miny").value,hide=$("hide").checked,q=$("q").value.trim().toUpperCase(),h="",c=0;
+ var arr=Object.keys(D).map(function(t){return calc(t,thr)}).filter(function(x){
+  if(x.ok<minY)return false;if(hide&&(x.red.length||x.org.length))return false;
+  if(q&&x.t.indexOf(q)<0&&x.d.n.toUpperCase().indexOf(q)<0)return false;return true});
+ arr.sort(function(a,b){var ra=a.red.length?1:0,rb=b.red.length?1:0;if(ra!==rb)return ra-rb;return b.ok-a.ok||b.md-a.md});
+ arr.forEach(function(x){c++;var d=x.d,bars="";
+  d.r.forEach(function(v){var ht=v===null?2:Math.max(2,Math.min(40,Math.round(v/2.5)));var cl=v===null?"#d0d5db":(v>=thr?"#2251FF":"#8a94a0");bars+='<i style="height:'+ht+'px;background:'+cl+'"></i>'});
+  var bd="";x.red.forEach(function(s){bd+='<span class="b r">'+s+'</span>'});x.org.forEach(function(s){bd+='<span class="b o">'+s+'</span>'});
+  h+='<div class="it"><div class="hd" onclick="tg(\''+x.t+'\')"><div class="l"><b>'+x.t+'</b> <span>'+d.n.replace(/\s*\/.*$/,"")+'</span><div>'+bd+'</div></div><div class="sp">'+bars+'</div><div class="sc">'+x.ok+'/'+x.n+'</div></div>';
+  if(open[x.t]){
+   h+='<div class="dt"><table><tr><th>연도</th>';for(var y=d.l-9;y<=d.l;y++)h+='<td>'+String(y).slice(2)+'</td>';h+='</tr><tr><th>ROE%</th>';
+   d.r.forEach(function(v){h+='<td>'+(v===null?"-":v)+'</td>'});
+   h+='</tr></table><p class="m">최근 해 순이익률 '+(d.m===null?"-":d.m+"%")+' · 자산/자본 '+(d.v===null?"-":d.v+"배")+' · 자본 0 이하 '+d.q+'년</p>';
+   h+='<div class="g"><div class="bu"><b>낙관</b>'+x.bull.map(function(s){return"<p>"+s+"</p>"}).join("")+'</div><div class="be"><b>비관</b>'+x.bear.map(function(s){return"<p>"+s+"</p>"}).join("")+'</div></div>';
+   h+='<p class="m"><b>직접 확인할 질문</b><br>1. 자사주 매입이 ROE를 얼마나 키웠나?<br>2. 일회성 이익이나 손실이 섞이지 않았나?<br>3. 10년 뒤에도 이 사업이 같은 이익을 낼까?</p>';
+   h+='<a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK='+x.t+'&type=10-K" target="_blank" rel="noopener">SEC 공시 보기 ↗</a></div>'}
+  h+='</div>'});
+ $("list").innerHTML=h||'<p class="m">조건에 맞는 종목이 없어요. 기준을 낮춰 보세요.</p>';$("cnt").textContent=c+"개 / "+Object.keys(D).length+"개"
+}
+function tg(t){open[t]=!open[t];render()}
+["thr","miny","hide","q"].forEach(function(i){$(i).oninput=render;$(i).onchange=render});
+render();
+</script></body></html>
