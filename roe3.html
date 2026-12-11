@@ -1,0 +1,105 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ROE 10년 검증기 v3</title><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#051C2C;line-height:1.5;background:#fff}
+.top{border-top:6px solid #051C2C;padding:16px 16px 4px;max-width:760px;margin:0 auto}.k{font-size:11px;letter-spacing:.08em;color:#2251FF;font-weight:700}
+h1{font-family:Georgia,"Noto Serif KR",serif;font-size:21px;line-height:1.3;margin:6px 0}.m{font-size:12px;color:#5b6773;margin:6px 0}
+.w{background:#fff4e0;border-left:3px solid #f0a020;padding:8px 10px;font-size:12px;margin:10px 0}
+.ct{max-width:760px;margin:0 auto;padding:0 16px}.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0;font-size:13px}
+select,input[type=text]{padding:6px;border:1px solid #bfc6ce;border-radius:0;font-size:13px}input[type=text]{width:110px}
+.it{border-top:1px solid #d0d5db}.hd{display:flex;align-items:center;gap:8px;padding:10px 0;cursor:pointer}.l{flex:1;min-width:0;font-size:13px}.l span{color:#5b6773;font-size:12px}
+.sp{display:flex;align-items:flex-end;gap:2px;height:40px}.sp i{display:block;width:5px}.pp{font-size:10px;font-weight:400;color:#5b6773}.sc{width:54px;text-align:right;font-weight:700;font-size:15px}
+.b{display:inline-block;font-size:10px;font-weight:700;padding:1px 5px;margin:2px 4px 0 0;color:#fff}.b.r{background:#c0392b}.b.o{background:#d98a00}
+.dt{padding:0 0 12px;font-size:13px}table{border-collapse:collapse;width:100%;font-size:11px;text-align:center}th{text-align:left;color:#5b6773;font-weight:600}td,th{padding:3px 2px;border-bottom:1px solid #eef0f3}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.g p{margin:4px 0;font-size:12px}.bu{border-left:3px solid #2251FF;padding-left:8px}.be{border-left:3px solid #c0392b;padding-left:8px}
+a{color:#2251FF;font-size:12px}.en{background:#f4f7ff;border-left:3px solid #2251FF;padding:8px 10px;margin:10px 0}.en .t{font-size:12px;font-weight:700;color:#2251FF;margin-bottom:4px}.sn{margin:8px 0;font-size:13px}.sn .ko{font-size:11px;color:#5b6773}.bt{border:1px solid #2251FF;background:#fff;color:#2251FF;font-size:11px;padding:3px 8px;margin:4px 4px 0 0;cursor:pointer}.bt.ok{background:#2251FF;color:#fff}.bt.no{border-color:#c0392b;color:#c0392b}details{margin:10px 0;font-size:12px}details td{text-align:left;padding:4px}footer{max-width:760px;margin:0 auto;padding:12px 16px 40px;font-size:11px;color:#5b6773}</style></head><body>
+<div class="top"><div class="k">US EQUITIES · 10Y ROE CHECK</div><h1>ROE 10년 검증기: 높은 ROE가 진짜인지 먼저 확인한다</h1>
+<div class="m">미국 대형주 50개 · SEC 공시와 주가 · 금융업 제외 · 데이터 기준일 <span id="upd">-</span></div>
+<div class="w">투자 권유가 아니라 후보를 점검하는 도구예요. 수익을 보장하지 않고, 판단과 책임은 본인에게 있어요. 데이터 오류가 있을 수 있으니 SEC 공시로 확인하세요.</div></div>
+<div class="ct"><div class="ctl"><label>ROE 기준 <select id="thr"><option value="10">10%</option><option value="15" selected>15%</option><option value="20">20%</option></select></label>
+<label>최소 <select id="miny"><option>6</option><option>7</option><option selected>8</option><option>9</option><option>10</option></select>년 이상</label>
+<label>PER <select id="per"><option value="0">제한 없음</option><option value="15">15 이하</option><option value="20">20 이하</option><option value="25">25 이하</option><option value="30">30 이하</option><option value="40">40 이하</option></select></label><label><input type="checkbox" id="hide"> 경고 종목 숨기기</label><input type="text" id="q" placeholder="종목 검색"><span class="m" id="cnt"></span></div>
+<p class="m">막대 = 최근 10년 ROE(파랑은 기준 이상). 오른쪽 숫자 = 기준 이상인 해 / 데이터가 있는 해. 종목을 누르면 상세가 열려요.</p><div id="list"></div>
+<details><summary><b>영어 투자 용어 12개</b></summary><table><tr><td>return on equity (ROE)</td><td>자기자본이익률</td></tr><tr><td>net income / net profit</td><td>순이익</td></tr><tr><td>shareholders' equity</td><td>자기자본</td></tr><tr><td>earnings per share (EPS)</td><td>주당순이익</td></tr><tr><td>price-to-earnings ratio (P/E)</td><td>주가수익비율(PER)</td></tr><tr><td>earnings yield</td><td>이익수익률</td></tr><tr><td>profit margin</td><td>순이익률</td></tr><tr><td>leverage</td><td>레버리지(빚 활용 정도)</td></tr><tr><td>share buyback</td><td>자사주 매입</td></tr><tr><td>fiscal year</td><td>회계연도</td></tr><tr><td>52-week high / low</td><td>52주 최고가 / 최저가</td></tr><tr><td>undervalued</td><td>저평가된</td></tr></table></details></div>
+<footer>ROE = 순이익 / 연말 자기자본(SEC 10-K 기준). 자본이 0 이하이거나 80%를 넘는 해가 있으면 경고가 붙어요. PER = 기준일 종가 / 가장 최근 연간 희석 EPS(결산이 최대 11개월 전일 수 있어요). 이익수익률 = 1/PER. 52주 위치 0%=저점, 100%=고점. 주가는 Yahoo Finance 차트 데이터를 평일 하루 한 번(한국시간 오전 7시 30분쯤) 자동으로 받아 넣은 값이라 실시간이 아니에요. 자동 갱신이 실패하면 이전 값이 남아요. Visa는 EPS 항목이 달라 PER를 계산하지 못했어요.</footer>
+<script>
+var D={};
+var $=function(i){return document.getElementById(i)};
+var open={};
+function med(a){var b=a.filter(function(x){return x!==null}).sort(function(x,y){return x-y});return b.length?b[Math.floor(b.length/2)]:0}
+function calc(t,thr){
+ var d=D[t],v=d.r.filter(function(x){return x!==null}),n=v.length;
+ var ok=v.filter(function(x){return x>=thr}).length,mx=Math.max.apply(null,v),mn=Math.min.apply(null,v),md=med(d.r),last=d.r[9];
+ var red=[],org=[],bull=[],bear=[];
+ if(d.q>0){red.push("자본 0 이하인 해 "+d.q+"년");bear.push("자기자본이 0 이하인 해가 있어 그 해의 ROE는 해석할 수 없어요.")}
+ if(mx>80&&d.q===0){org.push("ROE 80% 초과");bear.push("ROE가 80%를 넘은 해가 있어요. 자사주 매입 등으로 자본이 작아져 부풀었을 수 있어요.")}
+ if(d.v!==null&&d.v>=5&&d.q===0){org.push("레버리지 "+d.v+"배");bear.push("자산이 자기자본의 "+d.v+"배예요. ROE가 빚 효과에 기대고 있을 수 있어요.")}
+ if(last!==null&&md>0&&last<md*0.6){org.push("최근 ROE 하락");bear.push("최근 ROE("+last+"%)가 10년 중간값("+md+"%)보다 많이 낮아요.")}
+ if(n<10){org.push("데이터 "+n+"년");bear.push("10년 중 "+(10-n)+"년은 데이터가 없어요.")}
+ if(d.m!==null&&d.m<8&&ok>=n-1&&d.q===0){bear.push("순이익률이 "+d.m+"%로 낮아요. ROE가 마진이 아니라 회전이나 레버리지에서 나올 수 있어요.")}
+ if(n>0&&ok>=Math.max(n-1,8)&&d.q===0)bull.push("10년 중 "+ok+"년 ROE "+thr+"% 이상, 꾸준한 편이에요.");
+ if(mn>=thr&&n>=8)bull.push("가장 낮은 해도 "+mn+"%로 기준 이상이에요.");
+ if(d.m!==null&&d.m>=20&&d.q===0)bull.push("순이익률 "+d.m+"%로 높아 마진이 ROE를 이끌어요.");
+ if(d.v!==null&&d.v<=3&&d.q===0)bull.push("자산/자본 "+d.v+"배로 빚 의존이 낮은 편이에요.");
+ if(d.pe!==null&&d.pe>35){org.push("PER "+d.pe);bear.push("PER "+d.pe+"배로 이익 대비 비싼 편이에요. 높은 ROE가 이미 가격에 반영됐을 수 있어요.")}
+ if(d.pe!==null&&d.pe<=20&&ok>=Math.max(n-1,8)&&d.q===0)bull.push("PER "+d.pe+"배로 ROE가 꾸준한 회사치고 낮은 편이에요(이익수익률 "+(100/d.pe).toFixed(1)+"%).");
+ if(d.pos>=90)bear.push("주가가 52주 범위의 "+d.pos+"% 위치로 고점 근처예요.");
+ if(d.pos<=20)bull.push("주가가 52주 범위의 "+d.pos+"% 위치로 저점 근처예요. 싸진 이유(실적 악화인지)를 확인하세요.");
+ if(d.pe===null)bear.push("PER를 계산하지 못했어요(적자이거나 데이터 없음).");
+ if(!bull.length)bull.push("뚜렷한 낙관 근거가 규칙으로는 안 잡혀요.");
+ if(!bear.length)bear.push("규칙으로 잡히는 경고는 없어요. 그래도 아래 질문은 직접 확인하세요.");
+ return{t:t,d:d,n:n,ok:ok,mn:mn,md:md,red:red,org:org,bull:bull,bear:bear}
+}
+function render(){
+ var per=+$("per").value,thr=+$("thr").value,minY=+$("miny").value,hide=$("hide").checked,q=$("q").value.trim().toUpperCase(),h="",c=0;
+ var arr=Object.keys(D).map(function(t){return calc(t,thr)}).filter(function(x){
+  if(x.ok<minY)return false;if(per&&(x.d.pe===null||x.d.pe>per))return false;if(hide&&(x.red.length||x.org.length))return false;
+  if(q&&x.t.indexOf(q)<0&&x.d.n.toUpperCase().indexOf(q)<0)return false;return true});
+ arr.sort(function(a,b){var ra=a.red.length?1:0,rb=b.red.length?1:0;if(ra!==rb)return ra-rb;return b.ok-a.ok||b.md-a.md});
+ arr.forEach(function(x){c++;var d=x.d,bars="";
+  d.r.forEach(function(v){var ht=v===null?2:Math.max(2,Math.min(40,Math.round(v/2.5)));var cl=v===null?"#d0d5db":(v>=thr?"#2251FF":"#8a94a0");bars+='<i style="height:'+ht+'px;background:'+cl+'"></i>'});
+  var bd="";x.red.forEach(function(s){bd+='<span class="b r">'+s+'</span>'});x.org.forEach(function(s){bd+='<span class="b o">'+s+'</span>'});
+  h+='<div class="it"><div class="hd" onclick="tg(\''+x.t+'\')"><div class="l"><b>'+x.t+'</b> <span>'+d.n.replace(/\s*\/.*$/,"")+'</span><div>'+bd+'</div></div><div class="sp">'+bars+'</div><div class="sc">'+x.ok+'/'+x.n+'<div class="pp">PER '+(d.pe===null?"-":d.pe)+'</div></div></div>';
+  if(open[x.t]){
+   h+='<div class="dt"><table><tr><th>연도</th>';for(var y=d.l-9;y<=d.l;y++)h+='<td>'+String(y).slice(2)+'</td>';h+='</tr><tr><th>ROE%</th>';
+   d.r.forEach(function(v){h+='<td>'+(v===null?"-":v)+'</td>'});
+   h+='</tr></table><p class="m">최근 해 순이익률 '+(d.m===null?"-":d.m+"%")+' · 자산/자본 '+(d.v===null?"-":d.v+"배")+' · 자본 0 이하 '+d.q+'년</p><p class="m">주가 $'+d.p+' · PER '+(d.pe===null?"-":d.pe)+' · 이익수익률 '+(d.pe===null?"-":(100/d.pe).toFixed(1)+"%")+' · 52주 위치 '+d.pos+'% · EPS 기준 '+(d.fy||"-")+'</p>';
+   h+='<div class="g"><div class="bu"><b>낙관</b>'+x.bull.map(function(s){return"<p>"+s+"</p>"}).join("")+'</div><div class="be"><b>비관</b>'+x.bear.map(function(s){return"<p>"+s+"</p>"}).join("")+'</div></div>';
+   h+=engHtml(x,thr);
+   h+='<p class="m"><b>직접 확인할 질문</b><br>1. 자사주 매입이 ROE를 얼마나 키웠나?<br>2. 일회성 이익이나 손실이 섞이지 않았나?<br>3. 10년 뒤에도 이 사업이 같은 이익을 낼까?</p>';
+   h+='<a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK='+x.t+'&type=10-K" target="_blank" rel="noopener">SEC 공시 보기 ↗</a></div>'}
+  h+='</div>'});
+ $("list").innerHTML=h||'<p class="m">조건에 맞는 종목이 없어요. 기준을 낮춰 보세요.</p>';$("cnt").textContent=c+"개 / "+Object.keys(D).length+"개"
+}
+
+var E={},ER={},SP={};
+function sents(x,thr){
+ var d=x.d,nm=d.n,a=[],last=d.r[9];
+ if(last!==null)a.push({en:nm+" earned a return on equity of "+last+" percent in fiscal "+d.l+".",ko:nm+"의 "+d.l+" 회계연도 ROE는 "+last+"%였어요.",k:"return on equity",o:["return on equity","dividend yield","revenue growth"]});
+ a.push({en:"Its return on equity was at least "+thr+" percent in "+x.ok+" of the last "+x.n+" years.",ko:"최근 "+x.n+"년 중 "+x.ok+"년 동안 ROE가 "+thr+"% 이상이었어요.",k:"at least",o:["at least","at most","about"]});
+ if(d.m!==null)a.push({en:"The net profit margin was "+d.m+" percent, which means the company kept "+d.m+" cents of profit from every dollar of sales.",ko:"순이익률은 "+d.m+"%예요. 매출 1달러에서 "+d.m+"센트가 이익으로 남는다는 뜻이에요.",k:"profit margin",o:["profit margin","tax rate","market share"]});
+ if(d.v!==null)a.push({en:"Total assets were "+d.v+" times shareholders' equity, so leverage is "+(d.v>=5?"high":"moderate")+".",ko:"자산은 자기자본의 "+d.v+"배라서 레버리지가 "+(d.v>=5?"높은":"보통인")+" 편이에요.",k:"leverage",o:["leverage","inflation","dividend"]});
+ if(d.pe!==null)a.push({en:"The stock trades at "+d.pe+" times earnings, so the earnings yield is "+(100/d.pe).toFixed(1)+" percent.",ko:"주가는 이익의 "+d.pe+"배(PER)이고, 이익수익률은 "+(100/d.pe).toFixed(1)+"%예요.",k:"earnings yield",o:["earnings yield","interest rate","trading volume"]});
+ if(d.q>0)a.push({en:"Shareholders' equity was negative in "+d.q+" years, so return on equity is not meaningful for those years.",ko:"자기자본이 마이너스인 해가 "+d.q+"년 있어서 그 해의 ROE는 의미가 없어요.",k:"negative",o:["negative","positive","stable"]});
+ return a;
+}
+function engHtml(x,thr){
+ var t=x.t,S=sents(x,thr),h='<div class="en"><div class="t">영어로 읽기 · 이 종목의 숫자로 만든 문장</div>';E[t]=S;
+ S.forEach(function(s,i){
+  var blank=s.en.replace(s.k,"_____"),ci=t.length%3,opts=s.o.slice(1);opts.splice(ci,0,s.o[0]);
+  var key=t+i,got=ER[key];
+  h+='<div class="sn"><div>'+(got!==undefined?s.en:blank)+'</div><div class="ko">'+s.ko+'</div>';
+  h+='<button class="bt" onclick="say(\''+t+'\','+i+')">🔊 듣기</button><button class="bt" onclick="rec(\''+t+'\','+i+')">🎤 따라 말하기</button>';
+  opts.forEach(function(o,j){var c="bt";if(got===o)c+=(o===s.k?" ok":" no");h+='<button class="'+c+'" onclick="ans(\''+t+'\','+i+','+j+','+ci+')">'+o+'</button>'});
+  if(SP[key])h+='<div class="ko">'+SP[key]+'</div>';
+  h+='</div>'});
+ return h+'<div class="ko">빈칸 문제: 알맞은 말을 고르면 완성된 문장이 보여요. 이 문장들은 위 숫자로 자동 생성한 것이라 실제 공시 문장이 아니에요.</div></div>';
+}
+function ans(t,i,j,ci){var s=E[t][i],opts=s.o.slice(1);opts.splice(ci,0,s.o[0]);ER[t+i]=opts[j];render()}
+function say(t,i){if(!window.speechSynthesis){alert("이 브라우저는 음성 읽기를 지원하지 않아요.");return}speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(E[t][i].en);u.lang="en-US";u.rate=0.9;speechSynthesis.speak(u)}
+function rec(t,i){var R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){alert("이 브라우저는 음성 인식을 지원하지 않아요. 듣기와 소리 내어 읽기만 해 보세요.");return}
+ var r=new R();r.lang="en-US";
+ r.onresult=function(ev){var said=ev.results[0][0].transcript,hw=said.toLowerCase().replace(/[^a-z0-9 ]/g,"").split(/\s+/),w=E[t][i].en.toLowerCase().replace(/[^a-z0-9 ]/g,"").split(/\s+/),c=0;w.forEach(function(x){if(hw.indexOf(x)>=0)c++});SP[t+i]="들린 말: "+said+" · 단어 일치 "+Math.round(c/w.length*100)+"%";render()};
+ r.onerror=function(){SP[t+i]="소리를 인식하지 못했어요. 다시 눌러 보세요.";render()};
+ SP[t+i]="듣는 중... 영어 문장을 읽어 보세요.";render();r.start()}
+function tg(t){open[t]=!open[t];render()}
+["thr","miny","per","hide","q"].forEach(function(i){$(i).oninput=render;$(i).onchange=render});
+fetch("roe_data.json?v="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){D=j.stocks;$("upd").textContent=j.updated;render()}).catch(function(){$("list").innerHTML='<p class="m">데이터 파일(roe_data.json)을 불러오지 못했어요. 같은 폴더에 올렸는지 확인하세요. 파일을 직접 열면 보이지 않고, GitHub Pages 주소로 열어야 해요.</p>'});
+</script></body></html>
