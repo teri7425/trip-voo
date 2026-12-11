@@ -1,0 +1,42 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 매거진 브리핑</title><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#051C2C;line-height:1.5;background:#fff}
+.w{max-width:760px;margin:0 auto;padding:0 16px}.top{border-top:6px solid #051C2C;padding:16px 0 4px}.k{font-size:11px;letter-spacing:.08em;color:#2251FF;font-weight:700}
+h1{font-family:Georgia,"Noto Serif KR",serif;font-size:22px;line-height:1.3;margin:6px 0}h2{font-family:Georgia,"Noto Serif KR",serif;font-size:16px;margin:22px 0 8px;padding-top:10px;border-top:2px solid #051C2C}
+.m{font-size:12px;color:#5b6773;margin:6px 0}.sum{font-size:15px;font-weight:600;border-left:4px solid #2251FF;padding:6px 10px;background:#f4f7ff;margin:10px 0}
+.hl{display:block;border-top:1px solid #d0d5db;padding:10px 0;text-decoration:none;color:inherit}.hl .n{display:inline-block;width:20px;color:#2251FF;font-weight:700}.hl .t{font-size:14px;font-weight:600}.hl .e{font-size:11px;color:#5b6773}
+.tag{display:inline-block;font-size:10px;font-weight:700;padding:1px 5px;margin:2px 4px 0 0;background:#e8edf5;color:#051C2C}.src{background:#051C2C;color:#fff}
+.cl{display:flex;align-items:center;gap:8px;font-size:12px;margin:4px 0}.cl .nm{width:80px}.cl .bar{height:10px;background:#2251FF}.cl .v{color:#5b6773}
+.id{border:1px solid #d0d5db;padding:12px;margin:10px 0}.id.f{border:2px solid #2251FF}.id h3{margin:0 0 4px;font-size:15px}.id p{margin:4px 0;font-size:13px}.sc{font-size:11px;color:#5b6773}
+.bt{border:1px solid #2251FF;background:#fff;color:#2251FF;font-size:12px;padding:4px 10px;cursor:pointer;margin-top:6px}.bt.on{background:#2251FF;color:#fff}
+details{margin:8px 0;font-size:13px}summary{cursor:pointer;font-weight:700}a{color:#2251FF}.li{font-size:12px;padding:4px 0;border-bottom:1px solid #eef0f3}
+footer{padding:14px 0 40px;font-size:11px;color:#5b6773}</style></head><body><div class="w"><div class="top"><div class="k">AI MAGAZINE BRIEFING</div><h1>AI 매거진 브리핑: 오늘의 소식에서 만들 거리를 찾는다</h1><div class="m">데이터 기준일 <span id="upd">-</span> · 소스: Hacker News, Hugging Face(논문·블로그), Google AI, OpenAI, The Verge, arXiv, GitHub</div></div><div id="app"><p class="m">불러오는 중...</p></div><footer>한국어 한 줄 요약과 아이디어는 AI가 제목만 보고 쓴 것이라 틀릴 수 있어요. 중요한 내용은 원문 링크로 확인하세요. 소식은 평일 아침 자동으로 갱신되고, 한국어 요약과 아이디어는 새로 올릴 때만 바뀌어요.</footer></div><script>
+var $=function(i){return document.getElementById(i)};var B=null;
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function saved(){try{return JSON.parse(localStorage.getItem("ideas")||"[]")}catch(e){return[]}}
+function tog(key){var s=saved(),i=s.indexOf(key);if(i<0)s.push(key);else s.splice(i,1);localStorage.setItem("ideas",JSON.stringify(s));draw()}
+function heads(){var c={},o=[];B.items.forEach(function(x){if(o.length>=5)return;c[x.src]=(c[x.src]||0)+1;if(c[x.src]<=2)o.push(x)});return o}
+function draw(){
+ var h="",s=saved();
+ $("upd").textContent=B.updated;
+ if(B.ideas&&B.ideas.summary)h+='<div class="sum">'+esc(B.ideas.summary)+'</div>';
+ h+='<h2>오늘의 헤드라인 5</h2>';
+ heads().forEach(function(x,i){h+='<a class="hl" href="'+esc(x.url)+'" target="_blank" rel="noopener"><span class="n">'+(i+1)+'</span><span class="t">'+esc(x.ko||x.title)+'</span><div class="e"><span class="tag src">'+esc(x.src)+'</span>'+(x.ko?esc(x.title):"")+(x.tags||[]).map(function(t){return " <span class='tag'>"+esc(t)+"</span>"}).join("")+"</div></a>"});
+ h+='<h2>분야별 흐름</h2><p class="m">막대 = 몇 개 소스에서 나왔고 얼마나 주목받았는지(점수). 여러 소스에 동시에 나온 주제일수록 길어요.</p>';
+ var mx=Math.max.apply(null,B.clusters.map(function(c){return c.score}));
+ B.clusters.forEach(function(c){h+='<div class="cl"><span class="nm">'+esc(c.topic)+'</span><span class="bar" style="width:'+Math.round(c.score/mx*160)+'px"></span><span class="v">소스 '+c.srcs.length+'곳 · 글 '+c.n+'개</span></div>'});
+ if(B.ideas&&B.ideas.list){
+  h+='<h2>오늘 만들 만한 아이디어 3 <span class="m">('+esc(B.ideas.date)+' 기준)</span></h2>';
+  if(B.ideas.date!==B.updated)h+='<p class="m">아이디어는 '+esc(B.ideas.date)+'에 만든 것이에요. 소식은 더 최근 것이라 서로 맞지 않을 수 있어요.</p>';
+  B.ideas.list.forEach(function(d){var key=B.ideas.date+"|"+d.name,on=s.indexOf(key)>=0;
+   h+='<div class="id'+(d.rank===1?" f":"")+'"><div class="sc">'+(d.rank===1?"1순위":"대안 "+(d.rank-1))+" · 효용 "+d.u+" · 새로움 "+d.n+" · 구현 "+d.f+" · 합 "+d.total+'</div><h3>'+esc(d.name)+'</h3><p>'+esc(d.oneliner)+'</p><p><b>첫 장면</b> '+esc(d.scene)+'</p><p><b>처음 만들 것</b> '+(d.mvp||[]).map(esc).join(" / ")+'</p><p><b>위험</b> '+esc(d.risk)+'</p><p><b>비슷한 서비스</b> '+esc(d.similar)+'</p><p class="m"><b>근거 소식</b> '+esc(d.from)+'</p><p class="m"><b>이 순위인 이유</b> '+esc(d.why)+(d.pick_when?" · 이럴 때 선택: "+esc(d.pick_when):"")+'</p><button class="bt'+(on?" on":"")+'" onclick="tog(\''+esc(key).replace(/\'/g,"")+'\')">'+(on?"★ 보관함에 있음":"☆ 보관함에 담기")+'</button></div>'});
+  if(B.ideas.dropped)h+='<p class="m">탈락: '+esc(B.ideas.dropped)+'</p>';
+ }
+ h+='<h2>내 보관함</h2>';
+ h+=s.length?s.map(function(k){return'<div class="li">'+esc(k.split("|")[1])+' <span class="m">'+esc(k.split("|")[0])+'</span></div>'}).join(""):'<p class="m">아직 없어요. 마음에 드는 아이디어를 담아 보세요. 이 기기의 브라우저에만 저장돼요.</p>';
+ h+='<h2>전체 소식 '+B.items.length+'개</h2>';
+ var by={};B.items.forEach(function(x){(by[x.src]=by[x.src]||[]).push(x)});
+ Object.keys(by).forEach(function(k){h+='<details><summary>'+esc(k)+' ('+by[k].length+')</summary>'+by[k].map(function(x){return'<div class="li"><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.ko||x.title)+'</a>'+(x.ko?'<div class="m">'+esc(x.title)+"</div>":"")+"</div>"}).join("")+"</details>"});
+ if(B.failed&&B.failed.length)h+='<p class="m">오늘 못 받은 소스: '+B.failed.map(esc).join(", ")+"</p>";
+ $("app").innerHTML=h;
+}
+fetch("briefing_data.json?v="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){B=j;draw()}).catch(function(){$("app").innerHTML='<p class="m">briefing_data.json을 불러오지 못했어요. 같은 폴더에 올렸는지 확인하고, 파일을 직접 열지 말고 GitHub Pages 주소로 여세요.</p>'});
+</script></body></html>
