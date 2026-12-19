@@ -8,7 +8,7 @@
 #room{flex:1;padding:12px;min-width:0}
 h2{font-size:17px;margin:0 0 4px}.sub{font-size:12px;color:#64748b;margin-bottom:10px}
 .card{background:#fff;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:13px;line-height:1.5}.card h3{margin:0 0 4px;font-size:13px;color:#2563eb}
-.ap{display:flex;gap:8px;align-items:flex-start;padding:4px 0}.ap input{margin-top:3px}.ap.d span{text-decoration:line-through;color:#94a3b8}
+.ap{padding:8px 0;border-bottom:1px solid #eef2f7}.ap:last-child{border-bottom:0}.ap .q{font-size:13px}.ap.d .q{color:#64748b}.bt{display:flex;gap:6px;margin-top:6px}.bt button{flex:1;border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:8px 0;font-size:13px;color:#0f172a}.bt button.s{background:#2563eb;border-color:#2563eb;color:#fff}.mm{width:100%;margin-top:6px;border:1px solid #cbd5e1;border-radius:8px;padding:7px 8px;font-size:13px}.snd{background:#0f172a;color:#fff;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:13px}.snd pre{white-space:pre-wrap;word-break:break-all;margin:6px 0;font:12px/1.5 inherit;color:#e2e8f0}.snd button{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:14px;width:100%}.snd .g{font-size:11px;color:#94a3b8;margin-top:6px}
 .note{font-size:11px;color:#64748b;margin-top:14px}.row{padding:6px 0;border-bottom:1px solid #eef2f7}
 </style></head><body>
 <div class="top"><b>🏢 내 AI 오피스</b><span id="date"></span></div>
@@ -24,11 +24,16 @@ var DATA={updated:"2026-12-12",floors:[
 ]};
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
-function st(){try{return JSON.parse(localStorage.getItem("ao-done")||"{}")}catch(e){return{}}}
-function flip(k){var s=st();if(s[k])delete s[k];else s[k]=1;localStorage.setItem("ao-done",JSON.stringify(s));draw()}
+function st(){try{return JSON.parse(localStorage.getItem("ao-ans")||"{}")}catch(e){return{}}}
+function sv(s){localStorage.setItem("ao-ans",JSON.stringify(s))}
+function pick(k,v){var s=st();if(s[k]&&s[k].a===v){delete s[k].a;if(!s[k].m)delete s[k]}else{s[k]=s[k]||{};s[k].a=v}sv(s);draw()}
+function memo(k,v){var s=st();s[k]=s[k]||{};s[k].m=v;if(!s[k].a&&!v)delete s[k];sv(s);box()}
 var cur="sec";
-function pend(f){var s=st(),c=0;f.ask.forEach(function(a,i){if(!s[f.id+"|"+i])c++});return c}
-function apHtml(f){var s=st();return f.ask.map(function(a,i){var k=f.id+"|"+i,d=s[k];return '<label class="ap'+(d?" d":"")+'"><input type="checkbox" '+(d?"checked ":"")+'onchange="flip(\''+k+'\')"><span>'+esc(a)+'</span></label>'}).join("")}
+function pend(f){var s=st(),c=0;f.ask.forEach(function(a,i){var x=s[f.id+"|"+i];if(!(x&&x.a))c++});return c}
+function apHtml(f){var s=st();return f.ask.map(function(a,i){var k=f.id+"|"+i,x=s[k]||{};var bt=["예","아니오","나중에"].map(function(v){return '<button class="'+(x.a===v?"s":"")+'" onclick="pick(\''+k+'\',\''+v+'\')">'+v+'</button>'}).join("");return '<div class="ap'+(x.a?" d":"")+'"><div class="q">'+esc(a)+'</div><div class="bt">'+bt+'</div><input class="mm" placeholder="메모 (예: 님버스로 할게요)" value="'+esc(x.m||"")+'" oninput="memo(\''+k+'\',this.value)"></div>'}).join("")}
+function msg(){var s=st(),L=[];DATA.floors.forEach(function(f){f.ask.forEach(function(a,i){var x=s[f.id+"|"+i];if(x&&(x.a||x.m))L.push("- "+f.name+": "+a+" → "+(x.a||"메모만")+(x.m?" ("+x.m+")":""))})});return L.length?"AI 오피스 답변 (보고 기준 "+DATA.updated+")\n"+L.join("\n"):""}
+function box(){var m=msg(),e=$("snd");if(!e)return;e.innerHTML=m?'<b>부이에게 보낼 답변</b><pre>'+esc(m)+'</pre><button onclick="cp()">복사하기</button><div class="g" id="cpm">복사한 뒤 부이와의 채팅에 붙여 넣어 보내 주세요. 보내기 전에는 부이에게 전달되지 않아요.</div>':'<b>부이에게 보낼 답변</b><div class="g">위에서 예·아니오·나중에를 고르면 여기에 보낼 문장이 만들어져요.</div>'}
+function cp(){var t=msg(),m=$("cpm");function ok(){m.textContent="복사했어요. 부이와의 채팅에 붙여 넣어 보내 주세요."}function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(x){m.textContent="복사가 안 돼요. 위 글자를 눌러 직접 복사해 주세요."}document.body.removeChild(a)}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
 function list(a,empty){return a.length?a.map(function(x){return '<div class="row">'+esc(x)+'</div>'}).join(""):'<div class="row" style="color:#94a3b8">'+empty+'</div>'}
 function draw(){
  $("date").textContent="보고 기준 "+DATA.updated;
@@ -47,8 +52,8 @@ function draw(){
   h+='<div class="card"><h3>내 결정이 필요한 일</h3>'+(f.ask.length?apHtml(f):'<div class="row" style="color:#94a3b8">없어요</div>')+'</div>';
   h+='<div class="card"><h3>다음에 할 일</h3>'+list(f.next,"없어요")+'</div>';
  }
- h+='<div class="note">이 화면의 보고 내용은 AI 직원이 자동으로 쓴 것이 아니라, 부이가 정리해서 파일에 넣은 것이에요. 체크 표시는 이 기기에만 저장돼요.</div>';
- $("room").innerHTML=h;
+ h+='<div class="snd" id="snd"></div><div class="note">이 화면의 보고 내용은 AI 직원이 자동으로 쓴 것이 아니라, 부이가 정리해서 파일에 넣은 것이에요. 고른 답은 이 기기에 저장되고, 복사해서 부이에게 보내야 전달돼요.</div>';
+ $("room").innerHTML=h;box();
 }
 function go(id){cur=id;draw();window.scrollTo(0,0)}
 draw();
