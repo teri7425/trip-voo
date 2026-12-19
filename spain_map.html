@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 스페인·포르투갈 이동경로</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+ html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+ #top{padding:8px 10px;background:#0f172a;color:#e2e8f0;font-size:13px}
+ #top select{font-size:14px;padding:4px;margin-left:6px}
+ #map{position:absolute;top:44px;bottom:0;left:0;right:0}
+ #links{position:absolute;z-index:1000;left:8px;bottom:18px;background:rgba(255,255,255,.95);padding:6px 8px;border-radius:8px;font-size:12px;max-width:70%}
+ #links a{display:block;margin:2px 0;color:#2563eb}
+</style></head><body>
+<div id="top">2026 스페인·포르투갈 9일 <select id="sel"></select></div>
+<div id="map"></div>
+<div id="links"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  var DATA = {"days":[{"d":1,"date":"12/26(토)","title":"인천 → 아부다비","pts":[{"n":"인천국제공항 T1 (17:50 EY823)","la":37.4602,"lo":126.4407,"via":"start"},{"n":"아부다비공항 (23:25 도착)","la":24.433,"lo":54.6511,"via":"fly","note":"약 10시간 35분"}]},{"d":2,"date":"12/27(일)","title":"아부다비 → 바르셀로나","pts":[{"n":"아부다비공항 (02:35 EY111)","la":24.433,"lo":54.6511,"via":"start"},{"n":"바르셀로나공항 (07:05 도착)","la":41.2974,"lo":2.0833,"via":"fly","note":"약 7시간 30분"},{"n":"람블라스 거리","la":41.3809,"lo":2.1735,"via":"road"},{"n":"구엘 공원 (내부)","la":41.4145,"lo":2.1527,"via":"road"},{"n":"카사밀라 (차창)","la":41.3954,"lo":2.162,"via":"road","note":"차창 관람"},{"n":"성가족 성당 (내부)","la":41.4036,"lo":2.1744,"via":"road","note":"숙박: 바르셀로나 호텔"}]},{"d":3,"date":"12/28(월)","title":"바르셀로나 → 몬세라트 → 시체스 → 발렌시아","pts":[{"n":"바르셀로나 출발","la":41.3851,"lo":2.1734,"via":"start"},{"n":"몬세라트 수도원 (내부)","la":41.5933,"lo":1.8104,"via":"road","note":"약 1시간"},{"n":"시체스 해변·시내","la":41.2372,"lo":1.8059,"via":"road","note":"약 1시간"},{"n":"발렌시아 (숙박)","la":39.4699,"lo":-0.3763,"via":"road","note":"약 3시간 30분"}]},{"d":4,"date":"12/29(화)","title":"발렌시아 → 그라나다","pts":[{"n":"발렌시아 출발","la":39.4699,"lo":-0.3763,"via":"start"},{"n":"알함브라 궁전·헤네랄리페 정원 (숙박: 그라나다)","la":37.1761,"lo":-3.5881,"via":"road","note":"약 4시간 30분"}]},{"d":5,"date":"12/30(수)","title":"그라나다 → 론다 → 세비야","pts":[{"n":"그라나다 출발","la":37.1761,"lo":-3.5881,"via":"start"},{"n":"론다 누에보 다리","la":36.7418,"lo":-5.1659,"via":"road","note":"약 1시간 30분"},{"n":"론다 투우장 (외관)","la":36.7415,"lo":-5.1668,"via":"road"},{"n":"세비야 대성당·히랄다 탑 (내부)","la":37.386,"lo":-5.9926,"via":"road","note":"론다에서 약 2시간"},{"n":"마리아 루이사 공원","la":37.3722,"lo":-5.9869,"via":"road"},{"n":"황금의 탑 (외관)","la":37.3825,"lo":-5.9964,"via":"road"},{"n":"스페인 광장 (세비야)","la":37.3772,"lo":-5.9869,"via":"road","note":"숙박: 세비야 호텔"}]},{"d":6,"date":"12/31(목)","title":"세비야 → 리스본 → 카보다로카 → 파티마","pts":[{"n":"세비야 출발","la":37.386,"lo":-5.9926,"via":"start"},{"n":"리스본 로시우 광장","la":38.7139,"lo":-9.1394,"via":"road","note":"약 4시간 30분"},{"n":"제로니모스 수도원 (외관)","la":38.6979,"lo":-9.2064,"via":"road"},{"n":"벨렘 탑 (외관)","la":38.6916,"lo":-9.216,"via":"road"},{"n":"카보다로카","la":38.7804,"lo":-9.4989,"via":"road","note":"리스본에서 약 50분"},{"n":"파티마 대성당 (자유관람)","la":39.6318,"lo":-8.6736,"via":"road","note":"약 1시간 30분"},{"n":"삼위일체 성당 (외관, 위치 대략)","la":39.63,"lo":-8.67,"via":"road","note":"숙박: 파티마 호텔"}]},{"d":7,"date":"1/1(금)","title":"파티마 → 톨레도 → 마드리드","pts":[{"n":"파티마 출발","la":39.6318,"lo":-8.6736,"via":"start"},{"n":"톨레도 대성당 (외관)","la":39.8575,"lo":-4.0242,"via":"road","note":"약 5시간"},{"n":"산토토메 교회 (외관)","la":39.8564,"lo":-4.0278,"via":"road"},{"n":"마드리드 마요르 광장","la":40.4155,"lo":-3.7074,"via":"road","note":"톨레도에서 약 1시간"},{"n":"푸에르타 델 솔","la":40.4169,"lo":-3.7035,"via":"road"},{"n":"프라도 미술관 (외관·자유시간)","la":40.4138,"lo":-3.6921,"via":"road","note":"숙박: 마드리드 호텔"}]},{"d":8,"date":"1/2(토)","title":"마드리드 → 아부다비 → 인천행","pts":[{"n":"마드리드 출발","la":40.4169,"lo":-3.7035,"via":"start"},{"n":"마드리드공항 (09:50 EY102)","la":40.4983,"lo":-3.5676,"via":"road"},{"n":"아부다비공항 (19:35 도착, 21:20 EY822)","la":24.433,"lo":54.6511,"via":"fly","note":"약 6시간 45분"}]},{"d":9,"date":"1/3(일)","title":"인천 도착","pts":[{"n":"아부다비공항","la":24.433,"lo":54.6511,"via":"start"},{"n":"인천국제공항 T1 (10:45 도착)","la":37.4602,"lo":126.4407,"via":"fly","note":"약 8시간 25분"}]}],"colors":["#e6194b","#3cb44b","#4363d8","#f58231","#911eb4","#008080","#9a6324","#800000","#000075"]};
+  var map = L.map('map');
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:18, attribution:'© OpenStreetMap'}).addTo(map);
+  var groups = [];
+  var sel = document.getElementById('sel');
+  var all = document.createElement('option'); all.value='all'; all.textContent='전체'; sel.appendChild(all);
+  DATA.days.forEach(function(day, di){
+    var o = document.createElement('option'); o.value = String(di); o.textContent = day.d + '일차 ' + day.date + ' ' + day.title; sel.appendChild(o);
+    var g = L.featureGroup();
+    var col = DATA.colors[di % DATA.colors.length];
+    for (var i = 0; i < day.pts.length; i++) {
+      var p = day.pts[i];
+      var m = L.circleMarker([p.la, p.lo], {radius:7, color:'#fff', weight:2, fillColor:col, fillOpacity:1});
+      m.bindPopup('<b>' + day.d + '일차</b><br>' + p.n + (p.note ? '<br>' + p.note : ''));
+      g.addLayer(m);
+      if (i > 0) {
+        var q = day.pts[i-1];
+        var line = L.polyline([[q.la, q.lo], [p.la, p.lo]], {color:col, weight:3, opacity:.85, dashArray: p.via === 'fly' ? '8 8' : null});
+        g.addLayer(line);
+      }
+    }
+    g.addTo(map);
+    groups.push(g);
+  });
+  function show(v){
+    var links = document.getElementById('links');
+    links.innerHTML = '';
+    var bounds = null;
+    groups.forEach(function(g, i){
+      var on = (v === 'all') || (String(i) === v);
+      if (on) { if (!map.hasLayer(g)) g.addTo(map); bounds = bounds ? bounds.extend(g.getBounds()) : L.latLngBounds(g.getBounds().getSouthWest(), g.getBounds().getNorthEast()); }
+      else if (map.hasLayer(g)) map.removeLayer(g);
+    });
+    if (bounds) map.fitBounds(bounds, {padding:[30,30]});
+    if (v !== 'all') {
+      var day = DATA.days[parseInt(v, 10)];
+      var road = day.pts.filter(function(p){ return p.via !== 'fly'; });
+      if (road.length >= 2 && road.length <= 10) {
+        var ll = function(p){ return p.la + ',' + p.lo; };
+        var url = 'https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=' + ll(road[0]) + '&destination=' + ll(road[road.length-1]);
+        if (road.length > 2) url += '&waypoints=' + road.slice(1, -1).map(ll).join('%7C');
+        var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.textContent = '이 날 경로를 구글지도 앱으로 열기';
+        links.appendChild(a);
+      }
+    }
+    links.style.display = links.innerHTML ? 'block' : 'none';
+  }
+  sel.addEventListener('change', function(){ show(sel.value); });
+  show('all');
+})();
+</script></body></html>

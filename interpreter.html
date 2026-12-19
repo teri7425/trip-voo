@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>통역 (한국어 ↔ English)</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;display:flex;flex-direction:column}
+  header{padding:14px 16px 8px}
+  h1{font-size:18px;margin:0}
+  .sub{font-size:12px;color:#94a3b8;margin-top:2px}
+  #log{flex:1;overflow-y:auto;padding:8px 12px 140px}
+  .bubble{border-radius:14px;padding:10px 12px;margin:8px 0;max-width:92%;line-height:1.45}
+  .bubble.ko{background:#1e3a5f;margin-right:auto}
+  .bubble.en{background:#3b2f63;margin-left:auto}
+  .orig{font-size:13px;color:#94a3b8}
+  .tr{font-size:17px;margin-top:4px}
+  .hint{font-size:11px;color:#64748b;margin-top:4px}
+  #live{min-height:22px;padding:0 16px;color:#fbbf24;font-size:14px}
+  #status{padding:0 16px 6px;font-size:12px;color:#94a3b8;min-height:18px}
+  #status.err{color:#f87171}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:#0b1220;border-top:1px solid #1e293b;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+  .btns{display:flex;gap:10px}
+  .btns button{flex:1;padding:16px 8px;font-size:16px;border:0;border-radius:14px;color:#fff;font-weight:600}
+  #btnKo{background:#2563eb}
+  #btnEn{background:#7c3aed}
+  .btns button.on{background:#dc2626}
+  .row{display:flex;gap:8px;margin-top:8px}
+  .row input[type=text]{flex:1;padding:10px;border-radius:10px;border:1px solid #334155;background:#111827;color:#e2e8f0;font-size:15px}
+  .row button{padding:10px 12px;border-radius:10px;border:0;background:#334155;color:#e2e8f0;font-size:14px}
+  details{margin-top:8px;font-size:12px;color:#94a3b8}
+  details input{padding:6px;border-radius:8px;border:1px solid #334155;background:#111827;color:#e2e8f0;width:100%;margin-top:4px}
+  label{display:flex;align-items:center;gap:6px;margin-top:6px}
+</style>
+</head>
+<body>
+<header>
+  <h1>통역 · 한국어 ↔ English</h1>
+  <div class="sub">버튼을 누르고 말하면 번역해서 읽어 줘요. 1단계 버전(내 목소리 기능은 아직 없어요)</div>
+</header>
+<div id="log"></div>
+<div id="live"></div>
+<div id="status"></div>
+<div class="bar">
+  <div class="btns">
+    <button id="btnKo">🎤 한국어로 말하기</button>
+    <button id="btnEn">🎤 Speak English</button>
+  </div>
+  <div class="row">
+    <input type="text" id="txt" placeholder="말하기가 안 되면 여기에 입력">
+    <button id="sendKo">한→영</button>
+    <button id="sendEn">영→한</button>
+  </div>
+  <details>
+    <summary>설정</summary>
+    <label><input type="checkbox" id="autoSpeak" checked> 번역 결과를 소리로 읽기</label>
+    <div style="margin-top:6px">이메일(선택): 입력하면 무료 번역 한도가 하루 5,000자에서 50,000자로 늘어요. 이 기기에만 저장돼요.</div>
+    <input type="email" id="email" placeholder="you@example.com">
+    <div id="usage" style="margin-top:6px"></div>
+  </details>
+</div>
+
+<script>
+(function () {
+  var LANG = {
+    ko: { sr: 'ko-KR', tts: 'ko-KR', code: 'ko', name: '한국어' },
+    en: { sr: 'en-US', tts: 'en-US', code: 'en', name: 'English' }
+  };
+
+  var logEl = document.getElementById('log');
+  var liveEl = document.getElementById('live');
+  var statusEl = document.getElementById('status');
+  var btnKo = document.getElementById('btnKo');
+  var btnEn = document.getElementById('btnEn');
+  var txt = document.getElementById('txt');
+  var autoSpeak = document.getElementById('autoSpeak');
+  var emailEl = document.getElementById('email');
+  var usageEl = document.getElementById('usage');
+
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var current = null;
+  var busy = false;
+
+  emailEl.value = localStorage.getItem('interp-email') || '';
+  emailEl.addEventListener('change', function () {
+    localStorage.setItem('interp-email', emailEl.value.trim());
+  });
+
+  function setStatus(msg, isErr) {
+    statusEl.textContent = msg || '';
+    statusEl.className = isErr ? 'err' : '';
+  }
+
+  // ---------- 하루 사용량 (무료 번역 한도 안내용) ----------
+  function todayKey() {
+    var d = new Date();
+    return 'interp-usage-' + d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  }
+  function addUsage(n) {
+    var k = todayKey();
+    var v = parseInt(localStorage.getItem(k) || '0', 10) + n;
+    localStorage.setItem(k, String(v));
+    showUsage();
+  }
+  function showUsage() {
+    var v = parseInt(localStorage.getItem(todayKey()) || '0', 10);
+    var limit = emailEl.value.trim() ? 50000 : 5000;
+    usageEl.textContent = '오늘 번역한 글자 수(이 기기 기준): ' + v + ' / ' + limit;
+  }
+  showUsage();
+
+  // ---------- 번역 ----------
+  var translatorCache = {};
+  async function builtinTranslate(text, from, to) {
+    if (!('Translator' in window)) return null;
+    try {
+      var opts = { sourceLanguage: from, targetLanguage: to };
+      var avail = await window.Translator.availability(opts);
+      if (avail !== 'available') return null;
+      var key = from + '>' + to;
+      if (!translatorCache[key]) translatorCache[key] = await window.Translator.create(opts);
+      return await translatorCache[key].translate(text);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function byteLen(s) { return new TextEncoder().encode(s).length; }
+
+  function splitText(text) {
+    var sentences = text.match(/[^.?!。！？]+[.?!。！？]?/g) || [text];
+    var chunks = [];
+    var cur = '';
+    sentences.forEach(function (s) {
+      s = s.trim();
+      if (!s) return;
+      while (byteLen(s) > 450) {
+        if (cur) { chunks.push(cur); cur = ''; }
+        chunks.push(s.slice(0, 120));
+        s = s.slice(120);
+      }
+      if (byteLen((cur + ' ' + s).trim()) > 450) {
+        if (cur) chunks.push(cur);
+        cur = s;
+      } else {
+        cur = (cur + ' ' + s).trim();
+      }
+    });
+    if (cur) chunks.push(cur);
+    return chunks;
+  }
+
+  function decodeEntities(s) {
+    var t = document.createElement('textarea');
+    t.innerHTML = s;
+    return t.value;
+  }
+
+  async function myMemory(chunk, from, to) {
+    var url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(chunk) +
+      '&langpair=' + from + '|' + to;
+    var email = emailEl.value.trim();
+    if (email) url += '&de=' + encodeURIComponent(email);
+    var res = await fetch(url);
+    if (!res.ok) throw new Error('번역 서비스 응답 오류 (' + res.status + ')');
+    var j = await res.json();
+    var out = j && j.responseData && j.responseData.translatedText;
+    if (!out) throw new Error('번역 결과가 비어 있어요');
+    if (out.indexOf('MYMEMORY WARNING') === 0) throw new Error('오늘 무료 번역 한도를 다 썼어요');
+    return decodeEntities(out);
+  }
+
+  async function translate(text, from, to) {
+    var b = await builtinTranslate(text, from, to);
+    if (b) return b;
+    var parts = splitText(text);
+    var out = [];
+    for (var i = 0; i < parts.length; i++) {
+      out.push(await myMemory(parts[i], from, to));
+    }
+    addUsage(text.length);
+    return out.join(' ');
+  }
+
+  // ---------- 소리 내기 (2단계에서 내 목소리로 바꿀 자리) ----------
+  var voiceEngine = {
+    unlock: function () {
+      try {
+        if ('speechSynthesis' in window) {
+          var u = new SpeechSynthesisUtterance('');
+          window.speechSynthesis.speak(u);
+        }
+      } catch (e) {}
+    },
+    speak: function (text, langKey) {
+      return new Promise(function (resolve) {
+        if (!('speechSynthesis' in window)) { resolve(); return; }
+        var synth = window.speechSynthesis;
+        synth.cancel();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = LANG[langKey].tts;
+        var voices = synth.getVoices();
+        for (var i = 0; i < voices.length; i++) {
+          if (voices[i].lang && voices[i].lang.replace('_', '-').indexOf(u.lang) === 0) { u.voice = voices[i]; break; }
+        }
+        u.onend = function () { resolve(); };
+        u.onerror = function () { resolve(); };
+        synth.speak(u);
+      });
+    }
+  };
+
+  // ---------- 화면 ----------
+  function addBubble(orig, tr, srcKey, dstKey) {
+    var b = document.createElement('div');
+    b.className = 'bubble ' + srcKey;
+    var o = document.createElement('div');
+    o.className = 'orig';
+    o.textContent = orig;
+    var t = document.createElement('div');
+    t.className = 'tr';
+    t.textContent = tr;
+    var h = document.createElement('div');
+    h.className = 'hint';
+    h.textContent = '눌러서 다시 듣기';
+    b.appendChild(o); b.appendChild(t); b.appendChild(h);
+    b.addEventListener('click', function () { voiceEngine.speak(tr, dstKey); });
+    logEl.appendChild(b);
+    logEl.scrollTop = logEl.scrollHeight;
+    window.scrollTo(0, document.body.scrollHeight);
+  }
+
+  async function handleText(text, srcKey) {
+    text = (text || '').trim();
+    if (!text) return;
+    var dstKey = srcKey === 'ko' ? 'en' : 'ko';
+    busy = true;
+    setStatus('번역 중...');
+    try {
+      var tr = await translate(text, LANG[srcKey].code, LANG[dstKey].code);
+      addBubble(text, tr, srcKey, dstKey);
+      setStatus('');
+      if (autoSpeak.checked) await voiceEngine.speak(tr, dstKey);
+    } catch (e) {
+      setStatus('번역하지 못했어요: ' + (e && e.message ? e.message : e), true);
+    }
+    busy = false;
+  }
+
+  // ---------- 듣기 ----------
+  function resetButtons() {
+    btnKo.classList.remove('on');
+    btnEn.classList.remove('on');
+    btnKo.textContent = '🎤 한국어로 말하기';
+    btnEn.textContent = '🎤 Speak English';
+  }
+
+  function listen(srcKey) {
+    if (!SR) {
+      setStatus('이 브라우저는 음성 인식을 지원하지 않아요. 크롬(안드로이드)이나 사파리에서 열어 보거나, 아래 입력창을 써 주세요.', true);
+      return;
+    }
+    if (busy) return;
+    voiceEngine.unlock();
+    if (current) {
+      current.stop();
+      return;
+    }
+    var rec = new SR();
+    current = rec;
+    rec.lang = LANG[srcKey].sr;
+    rec.interimResults = true;
+    rec.continuous = false;
+    rec.maxAlternatives = 1;
+    var finalText = '';
+    var btn = srcKey === 'ko' ? btnKo : btnEn;
+    btn.classList.add('on');
+    btn.textContent = '⏹ 듣는 중... (누르면 끝내요)';
+    setStatus('말씀하세요');
+    rec.onresult = function (ev) {
+      var interim = '';
+      for (var i = ev.resultIndex; i < ev.results.length; i++) {
+        var r = ev.results[i];
+        if (r.isFinal) finalText += r[0].transcript;
+        else interim += r[0].transcript;
+      }
+      liveEl.textContent = (finalText + interim);
+    };
+    rec.onerror = function (ev) {
+      var map = {
+        'not-allowed': '마이크 사용이 막혀 있어요. 주소창 옆 설정에서 마이크를 허용해 주세요.',
+        'service-not-allowed': '이 브라우저에서는 음성 인식을 쓸 수 없어요.',
+        'no-speech': '말소리가 들리지 않았어요. 다시 눌러 주세요.',
+        'audio-capture': '마이크를 찾지 못했어요.',
+        'network': '음성 인식 서비스에 연결하지 못했어요. 인터넷을 확인해 주세요.'
+      };
+      setStatus(map[ev.error] || ('음성 인식 오류: ' + ev.error), true);
+    };
+    rec.onend = function () {
+      current = null;
+      resetButtons();
+      liveEl.textContent = '';
+      if (finalText.trim()) handleText(finalText, srcKey);
+    };
+    try {
+      rec.start();
+    } catch (e) {
+      current = null;
+      resetButtons();
+      setStatus('시작하지 못했어요. 잠시 뒤 다시 눌러 주세요.', true);
+    }
+  }
+
+  btnKo.addEventListener('click', function () { listen('ko'); });
+  btnEn.addEventListener('click', function () { listen('en'); });
+  document.getElementById('sendKo').addEventListener('click', function () {
+    voiceEngine.unlock();
+    var v = txt.value; txt.value = ''; handleText(v, 'ko');
+  });
+  document.getElementById('sendEn').addEventListener('click', function () {
+    voiceEngine.unlock();
+    var v = txt.value; txt.value = ''; handleText(v, 'en');
+  });
+
+  if (!SR) setStatus('이 브라우저는 음성 인식을 지원하지 않아요. 아래 입력창은 쓸 수 있어요.', true);
+  if ('speechSynthesis' in window) { window.speechSynthesis.getVoices(); }
+})();
+</script>
+</body>
+</html>

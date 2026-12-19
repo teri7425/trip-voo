@@ -1,0 +1,55 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 오피스</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#f1f5f9;color:#0f172a}
+.top{background:#0f172a;color:#fff;padding:12px 14px;font-size:15px}.top span{font-size:12px;color:#94a3b8;margin-left:8px}
+.wrap{display:flex;min-height:calc(100vh - 44px)}
+#bld{width:112px;background:#e2e8f0;padding:8px 6px;flex:none}
+.fl{display:block;width:100%;text-align:left;border:2px solid transparent;background:#fff;border-radius:10px;padding:8px 6px;margin-bottom:6px;font-size:12px}
+.fl.on{border-color:#2563eb}.fl b{display:block;font-size:13px}.bd{display:inline-block;background:#dc2626;color:#fff;border-radius:9px;padding:0 6px;font-size:11px;margin-left:4px}
+#room{flex:1;padding:12px;min-width:0}
+h2{font-size:17px;margin:0 0 4px}.sub{font-size:12px;color:#64748b;margin-bottom:10px}
+.card{background:#fff;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:13px;line-height:1.5}.card h3{margin:0 0 4px;font-size:13px;color:#2563eb}
+.ap{display:flex;gap:8px;align-items:flex-start;padding:4px 0}.ap input{margin-top:3px}.ap.d span{text-decoration:line-through;color:#94a3b8}
+.note{font-size:11px;color:#64748b;margin-top:14px}.row{padding:6px 0;border-bottom:1px solid #eef2f7}
+</style></head><body>
+<div class="top"><b>🏢 내 AI 오피스</b><span id="date"></span></div>
+<div class="wrap"><div id="bld"></div><div id="room"></div></div>
+<script>
+var DATA={updated:"2026-12-12",floors:[
+{id:"sec",n:6,name:"비서층",emoji:"🧑\u200d💼",head:"비서실장 부이",role:"각 층 보고를 모아 한 번에 알려 줘요.",done:[],ask:[],next:["아침 브리핑 보내기","결재함 정리"]},
+{id:"inv",n:5,name:"투자층",emoji:"📈",head:"투자팀장",role:"미국 우량주 ROE 점검. 정보 정리까지만 하고 매매는 하지 않아요.",done:["ROE 검증기 v3와 데이터 올림 (12/8 기준)"],ask:["주가 자동 갱신 설정할지 정하기"],next:["자동 갱신 설정 안내","관심 종목 후보 정리"]},
+{id:"work",n:4,name:"업무층",emoji:"💼",head:"업무팀장",role:"맡길 업무를 정리해요.",done:[],ask:["이 층에 맡길 업무 정하기"],next:["업무 목록 받기"]},
+{id:"me",n:3,name:"개인층",emoji:"🧍",head:"개인팀장",role:"쇼핑, 영어 공부, 건강 같은 개인 일.",done:["아식스·호카 가격 비교 (님버스 28 2E 공식몰 199,000원 확인)"],ask:["살 모델 고르기: 님버스 28 와이드 또는 본디 9 와이드"],next:["클리프톤 11, 큐물러스 28 가격 확인"]},
+{id:"fam",n:2,name:"가족층",emoji:"👨\u200d👩\u200d👧",head:"가족팀장",role:"가족 일정과 여행.",done:["스페인 일정표와 이동경로 지도 정리"],ask:["12/13 결혼기념일 식당 예약과 선물 정하기"],next:["13:20 천개의고원 모임과 겹치지 않는 시간 잡기"]},
+{id:"idea",n:1,name:"아이디어층",emoji:"💡",head:"아이디어팀장",role:"AI 소식에서 만들 거리를 찾아요.",done:["평일 AI 매거진 브리핑","통역 1단계 페이지 제작"],ask:["상세 기획할 아이디어 고르기"],next:["통역 2단계(내 목소리) 방식 정하기"]}
+]};
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function st(){try{return JSON.parse(localStorage.getItem("ao-done")||"{}")}catch(e){return{}}}
+function flip(k){var s=st();if(s[k])delete s[k];else s[k]=1;localStorage.setItem("ao-done",JSON.stringify(s));draw()}
+var cur="sec";
+function pend(f){var s=st(),c=0;f.ask.forEach(function(a,i){if(!s[f.id+"|"+i])c++});return c}
+function apHtml(f){var s=st();return f.ask.map(function(a,i){var k=f.id+"|"+i,d=s[k];return '<label class="ap'+(d?" d":"")+'"><input type="checkbox" '+(d?"checked ":"")+'onchange="flip(\''+k+'\')"><span>'+esc(a)+'</span></label>'}).join("")}
+function list(a,empty){return a.length?a.map(function(x){return '<div class="row">'+esc(x)+'</div>'}).join(""):'<div class="row" style="color:#94a3b8">'+empty+'</div>'}
+function draw(){
+ $("date").textContent="보고 기준 "+DATA.updated;
+ $("bld").innerHTML=DATA.floors.map(function(f){var p=pend(f);return '<button class="fl'+(cur===f.id?" on":"")+'" onclick="go(\''+f.id+'\')"><b>'+f.n+'F '+f.emoji+'</b>'+f.name+(p&&f.id!=="sec"?'<span class="bd">'+p+'</span>':"")+'</button>'}).join("");
+ var f=DATA.floors.filter(function(x){return x.id===cur})[0],h="";
+ if(f.id==="sec"){
+  var tot=0;DATA.floors.forEach(function(x){if(x.id!=="sec")tot+=pend(x)});
+  h+='<h2>'+f.emoji+' '+f.name+' · '+f.head+'</h2><div class="sub">'+f.role+'</div><div class="card"><h3>내가 결정할 일 '+tot+'건</h3>';
+  DATA.floors.forEach(function(x){if(x.id!=="sec"&&x.ask.length)h+='<div style="margin-top:6px"><b>'+x.emoji+' '+x.name+'</b>'+apHtml(x)+'</div>'});
+  h+='</div><div class="card"><h3>층별 한 줄 보고</h3>';
+  DATA.floors.forEach(function(x){if(x.id!=="sec")h+='<div class="row"><b>'+x.emoji+' '+x.name+'</b> · '+esc(x.done[0]||"오늘 보고할 일 없음")+'</div>'});
+  h+='</div>';
+ } else {
+  h+='<h2>'+f.emoji+' '+f.name+' · '+f.head+'</h2><div class="sub">'+f.role+'</div>';
+  h+='<div class="card"><h3>오늘 한 일</h3>'+list(f.done,"아직 없어요")+'</div>';
+  h+='<div class="card"><h3>내 결정이 필요한 일</h3>'+(f.ask.length?apHtml(f):'<div class="row" style="color:#94a3b8">없어요</div>')+'</div>';
+  h+='<div class="card"><h3>다음에 할 일</h3>'+list(f.next,"없어요")+'</div>';
+ }
+ h+='<div class="note">이 화면의 보고 내용은 AI 직원이 자동으로 쓴 것이 아니라, 부이가 정리해서 파일에 넣은 것이에요. 체크 표시는 이 기기에만 저장돼요.</div>';
+ $("room").innerHTML=h;
+}
+function go(id){cur=id;draw();window.scrollTo(0,0)}
+draw();
+</script></body></html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스페인 여행 일정표</title>
+<style>
+ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#f8fafc;color:#0f172a}
+ .wrap{padding:12px}
+ h1{font-size:17px;margin:4px 0 8px}
+ .btns{position:sticky;top:0;background:#f8fafc;padding:8px 0;z-index:2;display:flex;gap:8px}
+ button{flex:1;padding:14px 8px;font-size:16px;font-weight:600;border:0;border-radius:12px;background:#2563eb;color:#fff}
+ button.alt{background:#475569}
+ #msg{font-size:13px;min-height:18px;color:#16a34a;margin:2px 0 8px}
+ .scroll{overflow-x:auto;background:#fff;border-radius:10px;border:1px solid #e2e8f0}
+ table{border-collapse:collapse;min-width:900px;font-size:13px}
+ th,td{border-bottom:1px solid #e2e8f0;padding:8px;text-align:left;vertical-align:top}
+ th{background:#e2e8f0;white-space:nowrap}
+ textarea{width:100%;height:220px;margin-top:10px;font-size:12px;box-sizing:border-box}
+</style></head><body><div class="wrap">
+<h1 id="ttl"></h1>
+<div class="btns"><button id="copy">마크다운 복사</button><button id="copyAll" class="alt">제목·요약 포함 복사</button></div>
+<div id="msg"></div>
+<div class="scroll"><table id="tb"></table></div>
+<textarea id="md" readonly></textarea>
+</div>
+<script>
+(function(){
+  var D = {"head":["일차·날짜","국가·도시","관광지","이동수단·시간","식사","숙박"],"rows":[["1 · 12/26(토)","한국 → 아랍에미리트(아부다비 경유)","없음","EY823 인천 17:50 출발, 약 10시간 35분, 아부다비 23:25 도착","조 불포함 / 중 불포함 / 석 기내식","기내박"],["2 · 12/27(일)","아랍에미리트 → 스페인 바르셀로나","람블라스 거리, 구엘 공원(내부), 카사밀라(차창), 성가족 성당(내부), 자유시간 약 1시간","EY111 아부다비 02:35 출발, 약 7시간 30분, 바르셀로나 07:05 도착","조 기내식 / 중 현지식 / 석 호텔식","바르셀로나 호텔"],["3 · 12/28(월)","스페인: 바르셀로나 → 몬세라트 → 시체스 → 발렌시아","몬세라트 수도원(내부), 시체스 해변·시내","바르셀로나→몬세라트 약 1시간 / 몬세라트→시체스 약 1시간 / 시체스→발렌시아 약 3시간 30분 (이동 수단 미기재)","조 호텔식 / 중 현지식 / 석 호텔식","발렌시아 호텔"],["4 · 12/29(화)","스페인: 발렌시아 → 그라나다","알함브라 궁전, 헤네랄리페 정원 (나자렛 궁전 제외)","발렌시아→그라나다 약 4시간 30분 (이동 수단 미기재)","조 호텔식 / 중 현지식 / 석 호텔식","그라나다 호텔"],["5 · 12/30(수)","스페인: 그라나다 → 론다 → 세비야","론다(누에보 다리, 투우장 외관), 세비야 대성당(내부), 히랄다 탑(내부), 마리아 루이사 공원, 황금의 탑(외관), 스페인 광장","그라나다→론다 약 1시간 30분 / 론다→세비야 약 2시간","조 호텔식 / 중 현지식 / 석 호텔식","세비야 호텔"],["6 · 12/31(목)","스페인 세비야 → 포르투갈 리스본 → 카보다로카 → 파티마","로시우 광장, 제로니모스 수도원(외관), 벨렘 탑(외관), 카보다로카, 파티마 대성당(자유관람), 삼위일체 성당(외관)","세비야→리스본 약 4시간 30분 / 리스본→카보다로카 약 50분 / 카보다로카→파티마 약 1시간 30분","조 호텔식 / 중 현지식 / 석 호텔식","파티마 호텔"],["7 · 1/1(금)","포르투갈 파티마 → 스페인 톨레도 → 마드리드","톨레도 대성당(외관), 산토토메 교회(외관), 마요르 광장, 푸에르타 델 솔, 프라도 미술관(외관, 자유시간)","파티마→톨레도 약 5시간 / 톨레도→마드리드 약 1시간","조 호텔식 / 중 현지식 / 석 호텔식","마드리드 호텔"],["8 · 1/2(토)","스페인 마드리드 → 아랍에미리트 아부다비","없음 (공항 이동)","EY102 마드리드 09:50 출발, 약 6시간 45분, 아부다비 19:35 도착 → EY822 21:20 출발, 약 8시간 25분","조 호텔식 / 중 기내식 / 석 기내식","기내박"],["9 · 1/3(일)","아랍에미리트 → 한국 인천","없음","인천국제공항 제1터미널 10:45 도착","조 기내식 / 중 불포함 / 석 불포함","없음"]],"title":"스페인/포르투갈 9일 (EPP553-261226EY)","info":"- 기간: 2026.12.26(토) 출발 ~ 2027.01.03(일) 도착, 에티하드항공\n- 가격: 성인 2,590,000원 (가이드경비 90유로 현지 지불)\n- 호텔: 이름 확인되지 않음 (투어리스트급 또는 일급, 2인 1실)"};
+  document.getElementById('ttl').textContent = D.title;
+  var tb = document.getElementById('tb');
+  var thead = '<tr>' + D.head.map(function(h){ return '<th>' + h + '</th>'; }).join('') + '</tr>';
+  var body = D.rows.map(function(r){ return '<tr>' + r.map(function(c){ return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('');
+  tb.innerHTML = thead + body;
+  function esc(c){ return String(c).replace(/\|/g, '\\|'); }
+  var table = '| ' + D.head.join(' | ') + ' |\n| ' + D.head.map(function(){ return '---'; }).join(' | ') + ' |\n' +
+    D.rows.map(function(r){ return '| ' + r.map(esc).join(' | ') + ' |'; }).join('\n') + '\n';
+  var full = '## ' + D.title + '\n\n' + D.info + '\n\n' + table;
+  var ta = document.getElementById('md');
+  ta.value = table;
+  var msg = document.getElementById('msg');
+  function copy(text, label){
+    function done(ok){ msg.style.color = ok ? '#16a34a' : '#dc2626'; msg.textContent = ok ? (label + ' 복사했어요. 붙여넣기 하세요.') : '복사하지 못했어요. 아래 상자를 길게 눌러 전체 선택 후 복사해 주세요.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      ta.value = text; ta.focus(); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      done(ok);
+    }
+  }
+  document.getElementById('copy').addEventListener('click', function(){ copy(table, '표(마크다운)'); });
+  document.getElementById('copyAll').addEventListener('click', function(){ copy(full, '제목·요약과 표'); });
+})();
+</script></body></html>

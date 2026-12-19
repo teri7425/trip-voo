@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+<name>2026스페인여행</name>
+<description>스페인/포르투갈 9일 (EPP553-261226EY) 이동경로. 선은 실제 도로가 아닌 직선입니다.</description>
+<Folder>
+<name>1일차 12/26(토) 인천 → 아부다비</name>
+<Placemark><name>인천국제공항 T1 (17:50 EY823)</name><description></description><Point><coordinates>126.4407,37.4602,0</coordinates></Point></Placemark>
+<Placemark><name>아부다비공항 (23:25 도착)</name><description>약 10시간 35분</description><Point><coordinates>54.6511,24.433,0</coordinates></Point></Placemark>
+<Placemark><name>1일차 이동경로</name><LineString><tessellate>1</tessellate><coordinates>126.4407,37.4602,0 54.6511,24.433,0</coordinates></LineString></Placemark>
+</Folder>
+<Folder>
+<name>2일차 12/27(일) 아부다비 → 바르셀로나</name>
+<Placemark><name>아부다비공항 (02:35 EY111)</name><description></description><Point><coordinates>54.6511,24.433,0</coordinates></Point></Placemark>
+<Placemark><name>바르셀로나공항 (07:05 도착)</name><description>약 7시간 30분</description><Point><coordinates>2.0833,41.2974,0</coordinates></Point></Placemark>
+<Placemark><name>람블라스 거리</name><description></description><Point><coordinates>2.1735,41.3809,0</coordinates></Point></Placemark>
+<Placemark><name>구엘 공원 (내부)</name><description></description><Point><coordinates>2.1527,41.4145,0</coordinates></Point></Placemark>
+<Placemark><name>카사밀라 (차창)</name><description>차창 관람</description><Point><coordinates>2.162,41.3954,0</coordinates></Point></Placemark>
+<Placemark><name>성가족 성당 (내부)</name><description>숙박: 바르셀로나 호텔</description><Point><coordinates>2.1744,41.4036,0</coordinates></Point></Placemark>
+<Placemark><name>2일차 이동경로</name><LineString><tessellate>1</tessellate><coordinates>54.6511,24.433,0 2.0833,41.2974,0 2.1735,41.3809,0 2.1527,41.4145,0 2.162,41.3954,0 2.1744,41.4036,0</coordinates></LineString></Placemark>
+</Folder>
+<Folder>
+<name>3일차 12/28(월) 바르셀로나 → 몬세라트 → 시체스 → 발렌시아</name>
+<Placemark><name>바르셀로나 출발</name><description></description><Point><coordinates>2.1734,41.3851,0</coordinates></Point></Placemark>
+<Placemark><name>몬세라트 수도원 (내부)</name><description>약 1시간</description><Point><coordinates>1.8104,41.5933,0</coordinates></Point></Placemark>
+<Placemark><name>시체스 해변·시내</name><description>약 1시간</description><Point><coordinates>1.8059,41.2372,0</coordinates></Point></Placemark>
+<Placemark><name>발렌시아 (숙박)</name><description>약 3시간 30분</description><Point><coordinates>-0.3763,39.4699,0</coordinates></Point></Placemark>
+<Placemark><name>3일차 이동경로</name><LineString><tessellate>1</tessellate><coordinates>2.1734,41.3851,0 1.8104,41.5933,0 1.8059,41.2372,0 -0.3763,39.4699,0</coordinates></LineString></Placemark>
+</Folder>
+<Folder>
+<name>4일차 12/29(화) 발렌시아 → 그라나다</name>
+<Placemark><name>발렌시아 출발</name><description></description><Point><coordinates>-0.3763,39.4699,0</coordinates></Point></Placemark>
+<Placemark><name>알함브라 궁전·헤네랄리페 정원 (숙박: 그라나다)</name><description>약 4시간 30분</description><Point><coordinates>-3.5881,37.1761,0</coordinates></Point></Placemark>
+<Placemark><name>4일차 이동경로</name><LineString><tessellate>1</tessellate><coordinates>-0.3763,39.4699,0 -3.5881,37.1761,0</coordinates></LineString></Placemark>
+</Folder>
+<Folder>
+<name>5일차 12/30(수) 그라나다 → 론다 → 세비야</name>
+<Placemark><name>그라나다 출발</name><description></description><Point><coordinates>-3.5881,37.1761,0</coordinates></Point></Placemark>
+<Placemark><name>론다 누에보 다리</name><description>약 1시간 30분</description><Point><coordinates>-5.1659,36.7418,0</coordinates></Point></Placemark>
+<Placemark><name>론다 투우장 (외관)</name><description></description><Point><coordinates>-5.1668,36.7415,0</coordinates></Point></Placemark>
+<Placemark><name>세비야 대성당·히랄다 탑 (내부)</name><description>론다에서 약 2시간</description><Point><coordinates>-5.9926,37.386,0</coordinates></Point></Placemark>
+<Placemark><name>마리아 루이사 공원</name><description></description><Point><coordinates>-5.9869,37.3722,0</coordinates></Point></Placemark>
+<Placemark><name>황금의 탑 (외관)</name><description></description><Point><coordinates>-5.9964,37.3825,0</coordinates></Point></Placemark>
+<Placemark><name>스페인 광장 (세비야)</name><description>숙박: 세비야 호텔</description><Point><coordinates>-5.9869,37.3772,0</coordinates></Point></Placemark>
+<Placemark><name>5일차 이동경로</name><LineString><tessellate>1</tessellate><coordinates>-3.5881,37.1761,0 -5.1659,36.7418,0 -5.1668,36.7415,0 -5.9926,37.386,0 -5.9869,37.3722,0 -5.9964,37.3825,0 -5.9869,37.3772,0</coordinates></LineString></Placemark>
+</Folder>
+<Folder>
+<name>6일차 12/31(목) 세비야 → 리스본 → 카보다로카 → 파티마</name>
+<Placemark><name>세비야 출발</name><description></description><Point><coordinates>-5.9926,37.386,0</coordinates></Point></Placemark>
+<Placemark><name>리스본 로시우 광장</name><description>약 4시간 30분</description><Point><coordinates>-9.1394,38.7139,0</coordinates></Point></Placemark>
+<Placemark><name>제로니모스 수도원 (외관)</name><description></description><Point><coordinates>-9.2064,38.6979,0</coordinates></Point></Placemark>
+<Placemark><name>벨렘 탑 (외관)</name><description></description><Point><coordinates>-9.216,38.6916,0</coordinates></Point></Placemark>
+<Placemark><name>카보다로카</name><description>리스본에서 약 50분</description><Point><coordinates>-9.4989,38.7804,0</coordinates></Point></Placemark>
+<Placemark><name>파티마 대성당 (자유관람)</name><description>약 1시간 30분</description><Point><coordinates>-8.6736,39.6318,0</coordinates></Point></Placemark>
+<Placemark><name>삼위일체 성당 (외관, 위치 대략)</name><description>숙박: 파티마 호텔</description><Point><coordinates>-8.67,39.63,0</coordinates></Point></Placemark>
+<Placemark><name>6일차 이동경로</name><LineString><tessellate>1</tessellate><coordinates>-5.9926,37.386,0 -9.1394,38.7139,0 -9.2064,38.6979,0 -9.216,38.6916,0 -9.4989,38.7804,0 -8.6736,39.6318,0 -8.67,39.63,0</coordinates></LineString></Placemark>
+</Folder>
+<Folder>
+<name>7일차 1/1(금) 파티마 → 톨레도 → 마드리드</name>
+<Placemark><name>파티마 출발</name><description></description><Point><coordinates>-8.6736,39.6318,0</coordinates></Point></Placemark>
+<Placemark><name>톨레도 대성당 (외관)</name><description>약 5시간</description><Point><coordinates>-4.0242,39.8575,0</coordinates></Point></Placemark>
+<Placemark><name>산토토메 교회 (외관)</name><description></description><Point><coordinates>-4.0278,39.8564,0</coordinates></Point></Placemark>
+<Placemark><name>마드리드 마요르 광장</name><description>톨레도에서 약 1시간</description><Point><coordinates>-3.7074,40.4155,0</coordinates></Point></Placemark>
+<Placemark><name>푸에르타 델 솔</name><description></description><Point><coordinates>-3.7035,40.4169,0</coordinates></Point></Placemark>
+<Placemark><name>프라도 미술관 (외관·자유시간)</name><description>숙박: 마드리드 호텔</description><Point><coordinates>-3.6921,40.4138,0</coordinates></Point></Placemark>
+<Placemark><name>7일차 이동경로</name><LineString><tessellate>1</tessellate><coordinates>-8.6736,39.6318,0 -4.0242,39.8575,0 -4.0278,39.8564,0 -3.7074,40.4155,0 -3.7035,40.4169,0 -3.6921,40.4138,0</coordinates></LineString></Placemark>
+</Folder>
+<Folder>
+<name>8일차 1/2(토) 마드리드 → 아부다비 → 인천행</name>
+<Placemark><name>마드리드 출발</name><description></description><Point><coordinates>-3.7035,40.4169,0</coordinates></Point></Placemark>
+<Placemark><name>마드리드공항 (09:50 EY102)</name><description></description><Point><coordinates>-3.5676,40.4983,0</coordinates></Point></Placemark>
+<Placemark><name>아부다비공항 (19:35 도착, 21:20 EY822)</name><description>약 6시간 45분</description><Point><coordinates>54.6511,24.433,0</coordinates></Point></Placemark>
+<Placemark><name>8일차 이동경로</name><LineString><tessellate>1</tessellate><coordinates>-3.7035,40.4169,0 -3.5676,40.4983,0 54.6511,24.433,0</coordinates></LineString></Placemark>
+</Folder>
+<Folder>
+<name>9일차 1/3(일) 인천 도착</name>
+<Placemark><name>아부다비공항</name><description></description><Point><coordinates>54.6511,24.433,0</coordinates></Point></Placemark>
+<Placemark><name>인천국제공항 T1 (10:45 도착)</name><description>약 8시간 25분</description><Point><coordinates>126.4407,37.4602,0</coordinates></Point></Placemark>
+<Placemark><name>9일차 이동경로</name><LineString><tessellate>1</tessellate><coordinates>54.6511,24.433,0 126.4407,37.4602,0</coordinates></LineString></Placemark>
+</Folder>
+</Document>
+</kml>
