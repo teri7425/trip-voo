@@ -6,9 +6,9 @@
 .fl{display:block;width:100%;text-align:left;border:2px solid transparent;background:#fff;border-radius:10px;padding:8px 6px;margin-bottom:6px;font-size:12px}
 .fl.on{border-color:#2563eb}.fl b{display:block;font-size:13px}.bd{display:inline-block;background:#dc2626;color:#fff;border-radius:9px;padding:0 6px;font-size:11px;margin-left:4px}
 #room{flex:1;padding:12px;min-width:0}
-h2{font-size:17px;margin:0 0 4px}.sub{font-size:12px;color:#64748b;margin-bottom:10px}
-.card{background:#fff;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:13px;line-height:1.5}.card h3{margin:0 0 4px;font-size:13px;color:#2563eb}
-.ap{padding:8px 0;border-bottom:1px solid #eef2f7}.ap:last-child{border-bottom:0}.ap .q{font-size:13px}.ap.d .q{color:#64748b}.bt{display:flex;gap:6px;margin-top:6px}.bt button{flex:1;border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:8px 0;font-size:13px;color:#0f172a}.bt button.s{background:#2563eb;border-color:#2563eb;color:#fff}.mm{width:100%;margin-top:6px;border:1px solid #cbd5e1;border-radius:8px;padding:7px 8px;font-size:13px}.snd{background:#0f172a;color:#fff;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:13px}.snd pre{white-space:pre-wrap;word-break:break-all;margin:6px 0;font:12px/1.5 inherit;color:#e2e8f0}.snd button{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:14px;width:100%}.snd .g{font-size:11px;color:#94a3b8;margin-top:6px}
+h2{font-size:18px;margin:0 0 4px}.sub{font-size:15px;color:#64748b;margin-bottom:10px}
+.card{background:#fff;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:17px;line-height:1.55}.card h3{margin:0 0 4px;font-size:15px;color:#2563eb}
+.ap{padding:8px 0;border-bottom:1px solid #eef2f7}.ap:last-child{border-bottom:0}.ap .q{font-size:17px}.ap.d .q{color:#64748b}.bt{display:flex;gap:6px;margin-top:6px}.bt button{flex:1;border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:4px 0;font-size:12px;color:#0f172a}.bt button.s{background:#2563eb;border-color:#2563eb;color:#fff}.mm{width:100%;margin-top:6px;border:1px solid #cbd5e1;border-radius:8px;padding:5px 8px;font-size:14px}.snd{background:#0f172a;color:#fff;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:13px}.snd pre{white-space:pre-wrap;word-break:break-all;margin:6px 0;font:12px/1.5 inherit;color:#e2e8f0}.snd button{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:14px;width:100%}.snd .g{font-size:11px;color:#94a3b8;margin-top:6px}
 .note{font-size:11px;color:#64748b;margin-top:14px}.row{padding:6px 0;border-bottom:1px solid #eef2f7}
 </style></head><body>
 <div class="top"><b>🏢 내 AI 오피스</b><span id="date"></span></div>
@@ -19,20 +19,24 @@ var DATA={updated:"2026-12-12",floors:[
 {id:"inv",n:5,name:"투자층",emoji:"📈",head:"투자팀장",role:"미국 우량주 ROE 점검. 정보 정리까지만 하고 매매는 하지 않아요.",done:["ROE 검증기 v3와 데이터 올림 (12/8 기준)"],ask:["주가 자동 갱신 설정할지 정하기"],next:["자동 갱신 설정 안내","관심 종목 후보 정리"]},
 {id:"work",n:4,name:"업무층",emoji:"💼",head:"업무팀장",role:"맡길 업무를 정리해요.",done:[],ask:["이 층에 맡길 업무 정하기"],next:["업무 목록 받기"]},
 {id:"me",n:3,name:"개인층",emoji:"🧍",head:"개인팀장",role:"쇼핑, 영어 공부, 건강 같은 개인 일.",done:["아식스·호카 가격 비교 (님버스 28 2E 공식몰 199,000원 확인)"],ask:["살 모델 고르기: 님버스 28 와이드 또는 본디 9 와이드"],next:["클리프톤 11, 큐물러스 28 가격 확인"]},
-{id:"fam",n:2,name:"가족층",emoji:"👨\u200d👩\u200d👧",head:"가족팀장",role:"가족 일정과 여행.",done:["스페인 일정표와 이동경로 지도 정리"],ask:["12/13 결혼기념일 식당 예약과 선물 정하기"],next:["13:20 천개의고원 모임과 겹치지 않는 시간 잡기"]},
+{id:"fam",n:2,name:"가족층",emoji:"👨\u200d👩\u200d👧",head:"가족팀장",role:"가족 일정과 여행.",done:["스페인 일정표와 이동경로 지도 정리"],ask:[],next:["13:20 천개의고원 모임과 겹치지 않는 시간 잡기"]},
 {id:"idea",n:1,name:"아이디어층",emoji:"💡",head:"아이디어팀장",role:"AI 소식에서 만들 거리를 찾아요.",done:["평일 AI 매거진 브리핑","통역 1단계 페이지 제작"],ask:["상세 기획할 아이디어 고르기"],next:["통역 2단계(내 목소리) 방식 정하기"]}
 ]};
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function st(){try{return JSON.parse(localStorage.getItem("ao-ans")||"{}")}catch(e){return{}}}
 function sv(s){localStorage.setItem("ao-ans",JSON.stringify(s))}
-function pick(k,v){var s=st();if(s[k]&&s[k].a===v){delete s[k].a;if(!s[k].m)delete s[k]}else{s[k]=s[k]||{};s[k].a=v}sv(s);draw()}
+var FORM="https://docs.google.com/forms/d/e/1FAIpQLSd2L1_DUK2WGsZk_8AvNfgvw-8wer8yY-Ila0KWE9InoCWj-w/formResponse";
+function info(k){var p=k.split("|"),f=DATA.floors.filter(function(x){return x.id===p[0]})[0];return{f:f.name,q:f.ask[+p[1]]}}
+function post(k,a,m){var i=info(k),b=new URLSearchParams();b.append("entry.1848403375",k);b.append("entry.316923495",i.f);b.append("entry.1854664852",i.q);b.append("entry.1740147448",a||"");b.append("entry.81051295",m||"");note("보내는 중…");fetch(FORM,{method:"POST",mode:"no-cors",body:b}).then(function(){note("부이에게 자동으로 전달했어요 ✓ ("+new Date().toTimeString().slice(0,5)+")")},function(){note("전달에 실패했어요. 아래 복사하기를 써 주세요.")})}
+function note(t){var e=$("sent");if(e)e.textContent=t;window.__n=t}
+function pick(k,v){var s=st();var off=s[k]&&s[k].a===v;if(off){delete s[k].a;if(!s[k].m)delete s[k]}else{s[k]=s[k]||{};s[k].a=v}sv(s);draw();post(k,off?"취소":v,(s[k]&&s[k].m)||"")}
 function memo(k,v){var s=st();s[k]=s[k]||{};s[k].m=v;if(!s[k].a&&!v)delete s[k];sv(s);box()}
 var cur="sec";
 function pend(f){var s=st(),c=0;f.ask.forEach(function(a,i){var x=s[f.id+"|"+i];if(!(x&&x.a))c++});return c}
-function apHtml(f){var s=st();return f.ask.map(function(a,i){var k=f.id+"|"+i,x=s[k]||{};var bt=["승인","반려","보류"].map(function(v){return '<button class="'+(x.a===v?"s":"")+'" onclick="pick(\''+k+'\',\''+v+'\')">'+v+'</button>'}).join("");return '<div class="ap'+(x.a?" d":"")+'"><div class="q">'+esc(a)+'</div><div class="bt">'+bt+'</div><input class="mm" placeholder="의견 (예: 님버스로 할게요)" value="'+esc(x.m||"")+'" oninput="memo(\''+k+'\',this.value)"></div>'}).join("")}
+function apHtml(f){var s=st();return f.ask.map(function(a,i){var k=f.id+"|"+i,x=s[k]||{};var bt=["승인","반려","보류"].map(function(v){return '<button class="'+(x.a===v?"s":"")+'" onclick="pick(\''+k+'\',\''+v+'\')">'+v+'</button>'}).join("");return '<div class="ap'+(x.a?" d":"")+'"><div class="q">'+esc(a)+'</div><div class="bt">'+bt+'</div><input class="mm" placeholder="의견 (예: 님버스로 할게요)" value="'+esc(x.m||"")+'" oninput="memo(\''+k+'\',this.value)" onchange="post(\''+k+'\',(st()[\''+k+'\']||{}).a||\'의견\',this.value)"></div>'}).join("")}
 function msg(){var s=st(),L=[];DATA.floors.forEach(function(f){f.ask.forEach(function(a,i){var x=s[f.id+"|"+i];if(x&&(x.a||x.m))L.push("- "+f.name+": "+a+" → "+(x.a||"의견만")+(x.m?" ("+x.m+")":""))})});return L.length?"AI 오피스 결재 (보고 기준 "+DATA.updated+")\n"+L.join("\n"):""}
-function box(){var m=msg(),e=$("snd");if(!e)return;e.innerHTML=m?'<b>부이에게 보낼 결재 내용</b><pre>'+esc(m)+'</pre><button onclick="cp()">복사하기</button><div class="g" id="cpm">복사한 뒤 부이와의 채팅에 붙여 넣어 보내 주세요. 보내기 전에는 부이에게 전달되지 않아요.</div>':'<b>부이에게 보낼 결재 내용</b><div class="g">위에서 승인·반려·보류를 고르면 여기에 보낼 문장이 만들어져요.</div>'}
+function box(){var m=msg(),e=$("snd");if(!e)return;e.innerHTML=m?'<b>부이에게 보낼 결재 내용</b><pre>'+esc(m)+'</pre><div class="g" id="sent">'+(window.__n||'')+'</div><button onclick="cp()">복사하기</button><div class="g" id="cpm">누르면 자동으로 전달돼요. 전달이 안 됐을 때만 복사해서 채팅에 붙여 넣어 주세요.</div>':'<b>부이에게 보낼 결재 내용</b><div class="g" id="sent">'+(window.__n||'')+'</div><div class="g">위에서 승인·반려·보류를 고르면 여기에 보낼 문장이 만들어져요.</div>'}
 function cp(){var t=msg(),m=$("cpm");function ok(){m.textContent="복사했어요. 부이와의 채팅에 붙여 넣어 보내 주세요."}function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(x){m.textContent="복사가 안 돼요. 위 글자를 눌러 직접 복사해 주세요."}document.body.removeChild(a)}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
 function list(a,empty){return a.length?a.map(function(x){return '<div class="row">'+esc(x)+'</div>'}).join(""):'<div class="row" style="color:#94a3b8">'+empty+'</div>'}
 function draw(){
@@ -52,7 +56,7 @@ function draw(){
   h+='<div class="card"><h3>내 결정이 필요한 일</h3>'+(f.ask.length?apHtml(f):'<div class="row" style="color:#94a3b8">없어요</div>')+'</div>';
   h+='<div class="card"><h3>다음에 할 일</h3>'+list(f.next,"없어요")+'</div>';
  }
- h+='<div class="snd" id="snd"></div><div class="note">이 화면의 보고 내용은 AI 직원이 자동으로 쓴 것이 아니라, 부이가 정리해서 파일에 넣은 것이에요. 고른 답은 이 기기에 저장되고, 복사해서 부이에게 보내야 전달돼요.</div>';
+ h+='<div class="snd" id="snd"></div><div class="note">이 화면의 보고 내용은 AI 직원이 자동으로 쓴 것이 아니라, 부이가 정리해서 파일에 넣은 것이에요. 고른 결재는 자동으로 부이에게 전달돼요(하루 세 번 확인해서 처리해요).</div>';
  $("room").innerHTML=h;box();
 }
 function go(id){cur=id;draw();window.scrollTo(0,0)}
