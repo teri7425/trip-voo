@@ -12,7 +12,7 @@ nav button{flex:0 0 auto;background:#16211c;color:#9fb6aa;border:0;border-radius
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 4px;border-bottom:1px solid #1d2a24;text-align:right}td:first-child,th:first-child{text-align:left}th{color:#8aa296;font-weight:500;font-size:12px}
 .bk{background:#16211c;color:#9fb6aa;border:0;border-radius:8px;padding:6px 10px;margin-bottom:8px}.g{color:#4ade9c}.r{color:#ff8a8a}.y{color:#ffd166}
 </style></head><body>
-<header><h1>미국주식 적정가 비교</h1><div class="sub">FCF 기반 DCF를 세 가지 범위로 · 정보 정리용</div></header>
+<header><h1>미국주식 적정가 비교</h1><div class="sub">FCF 기반 DCF를 세 가지 범위로 · 정보 정리용</div><div class="sub" id="asof">기준일 불러오는 중…</div></header>
 <nav id="nav"></nav><div id="app">불러오는 중…</div>
 <script>
 var V=null,tab='sum',sel=null;var TABS=[['sum','요약'],['dcf','FCF DCF'],['rev','역DCF'],['mul','PEG·FCF수익률'],['ovl','기준 겹침']];
@@ -48,5 +48,5 @@ function render(){tabs();var a=document.getElementById('app');if(!V){a.innerHTML
 if(sel){var o=V.rows.filter(function(x){return x.k===sel})[0];a.innerHTML=det(o);return}
 a.innerHTML=tab==='sum'?sumv():tab==='dcf'?dcfv():tab==='rev'?revv():tab==='mul'?mulv():ovlv()}
 document.addEventListener('click',function(e){var t=e.target;while(t&&t!==document){if(t.getAttribute){if(t.getAttribute('data-t')){tab=t.getAttribute('data-t');sel=null;render();window.scrollTo(0,0);return}if(t.getAttribute('data-back')){sel=null;render();return}if(t.getAttribute('data-k')){sel=t.getAttribute('data-k');render();window.scrollTo(0,0);return}}t=t.parentNode}});
-render();fetch('val_data.json?'+Date.now()).then(function(r){return r.json()}).then(function(j){V=j;render()}).catch(function(){document.getElementById('app').innerHTML='데이터를 불러오지 못했어요'});
+render();fetch('val_data.json?'+Date.now()).then(function(r){return r.json()}).then(function(j){V=j;var a=document.getElementById('asof');if(a)a.textContent='기준일 '+j.asof+' · 자료 갱신 '+j.updated;render()}).catch(function(){document.getElementById('app').innerHTML='데이터를 불러오지 못했어요'});
 </script></body></html>

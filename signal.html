@@ -6,7 +6,7 @@
 .st{display:inline-block;padding:2px 9px;border-radius:12px;font-size:12px;font-weight:700;margin-left:6px;vertical-align:middle}.R{background:#fde4e4;color:#b42323}.Y{background:#fff1cc;color:#8a5a00}.G{background:#dff5e8;color:#0b6b4a}
 .bw{padding:34px 0 34px}.bar{position:relative;height:8px;background:#eef1f4;border-radius:4px}.t{position:absolute;top:-4px;width:2px;height:16px}.tu{background:#e08a1e}.td{background:#3b6fd4}.tr{background:#b5bfca}.lb{position:absolute;transform:translateX(-50%);font-size:10px;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}.lu{color:#b86a0a}.ld{color:#2c5bb8}.lr{color:#8a99a8}.px{position:absolute;top:-5px;width:12px;height:18px;margin-left:-5px;background:#0b0f0d;border-radius:3px}
 .sm{font-size:13px;color:#51657a}a{color:#0e6fd1}.hd{font-size:13px;color:#0e9f6e;font-weight:700;margin:14px 0 4px}
-</style></head><body><div class="top"><div class="ti">경계선 신호등</div><div class="su">내가 정한 선 위·아래 어디에 있는지 한눈에</div></div><div id="app">불러오는 중…</div><script>
+</style></head><body><div class="top"><div class="ti">경계선 신호등</div><div class="su">내가 정한 선 위·아래 어디에 있는지 한눈에</div><div class="su" id="asof">기준일 불러오는 중…</div></div><div id="app">불러오는 중…</div><script>
 function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function fm(x,d,o){return o.pre+Number(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})+o.suf}
 function ev(o){var cr=[],un=[];if(o.mode!=='dn')o.up.forEach(function(l){if(o.v>l)cr.push({l:l,k:'up'});else un.push({l:l,k:'up'})});o.dn.forEach(function(l){if(o.v<l)cr.push({l:l,k:'dn'});else un.push({l:l,k:'dn'})});
@@ -30,5 +30,5 @@ h+='<div class="sum"><div><b>'+c.R+'</b>선 넘음</div><div><b>'+c.Y+'</b>근�
 h+='<div class="hd">정책금리 (변경이 있을 때만 확인)</div>'+D.pol.map(function(p){return '<div class="card"><div class="row"><span class="nm">'+esc(p.n)+'</span><span class="vl">'+esc(p.t)+'</span></div><div class="sm">'+esc(p.a)+' · <a href="'+esc(p.u)+'" target="_blank" rel="noopener">'+esc(p.s)+'</a></div></div>'}).join('');
 h+='<div class="sm" style="margin-top:14px">주황 눈금 = 위쪽 선(↑), 파랑 눈금 = 아래쪽 선(↓), 검은 막대 = 현재 위치예요. 눈금 옆 숫자가 선 값이에요. 코스피·코스닥·S&P500·나스닥은 내려갈 때만 알림 선이고, 올라가는 선은 회색 참고선이에요. 값은 '+esc(D.updated)+' 기준으로 모았고 자동으로 갱신되지 않아요. 선은 분기마다 점검해요. 비트코인 점유율의 50·45·40% 선은 내려갈 때를 보는 선으로 해석했어요. 참고용이며 투자 권유가 아니에요.</div>';
 document.getElementById('app').innerHTML=h}
-fetch('signal_data.json?'+Date.now()).then(function(r){return r.json()}).then(render).catch(function(){document.getElementById('app').innerHTML='데이터를 불러오지 못했어요'});
+fetch('signal_data.json?'+Date.now()).then(function(r){return r.json()}).then(function(d){var e=document.getElementById('asof');if(e)e.textContent='기준일 '+d.updated+' · 항목별 기준 시각은 각 카드에 있어요';render(d)}).catch(function(){document.getElementById('app').innerHTML='데이터를 불러오지 못했어요'});
 </script></body></html>

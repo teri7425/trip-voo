@@ -12,7 +12,7 @@ table{width:100%;border-collapse:collapse}td{padding:5px 0;border-bottom:1px sol
 .ch{display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border-radius:12px;background:#e6f6ef;color:#0b6b4a;font-size:13px}
 .say{border:1px solid #0b0f0d;background:#fff;border-radius:6px;padding:3px 9px;font-size:13px;margin-left:6px}.en{font-family:Georgia,serif;font-size:17px}
 details{border-top:1px solid #eef1f4;padding:6px 0}summary{font-family:Georgia,serif;font-size:15px}a{color:#0e6fd1}
-</style></head><body><div class="top"><div class="ti">종목 한 화면</div><div class="su">적정가 · ROE · 뉴스 · 영어 문장을 한 종목씩</div></div><div id="app">불러오는 중…</div><script>
+</style></head><body><div class="top"><div class="ti">종목 한 화면</div><div class="su">적정가 · ROE · 뉴스 · 영어 문장을 한 종목씩</div><div class="su" id="asof">기준일 불러오는 중…</div></div><div id="app">불러오는 중…</div><script>
 var V=null,R=null,N=null,S=null,sel=null,q='',SAY=[];
 var CR={2:'빅테크·AI',4:'ROE·PEG·FCF',5:'고성장 섹터',7:'DCF 저평가'};
 function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
@@ -58,5 +58,5 @@ document.addEventListener('click',function(e){var t=e.target;while(t&&t!==docume
 document.addEventListener('input',function(e){if(e.target.id==='q'){q=e.target.value;render()}});
 window.addEventListener('hashchange',function(){hash();render()});
 function jf(u){return fetch(u+'?'+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})}
-Promise.all([jf('val_data.json'),jf('roe_data.json'),jf('news_data.json'),fetch('tenk.html?'+Date.now()).then(function(r){return r.text()}).then(function(t){var a=t.indexOf('var D=')+6,b=t.indexOf(';var KEY');return JSON.parse(t.slice(a,b))}).catch(function(){return null})]).then(function(a){V=a[0];R=a[1];N=a[2];S=a[3];hash();render()});
+Promise.all([jf('val_data.json'),jf('roe_data.json'),jf('news_data.json'),fetch('tenk.html?'+Date.now()).then(function(r){return r.text()}).then(function(t){var a=t.indexOf('var D=')+6,b=t.indexOf(';var KEY');return JSON.parse(t.slice(a,b))}).catch(function(){return null})]).then(function(a){V=a[0];R=a[1];N=a[2];S=a[3];var e=document.getElementById('asof');if(e)e.textContent='기준일 · 적정가 '+(V?V.asof:'-')+' · ROE '+(R?R.updated:'-')+' · 뉴스 '+(N?N.asof:'-');hash();render()});
 </script></body></html>
