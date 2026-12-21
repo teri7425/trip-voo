@@ -1,0 +1,29 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>경계선 신호등</title><meta name="theme-color" content="#0b0f0d"><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#f6f8fa;color:#0b0f0d;font-size:16px;line-height:1.5}
+.top{background:#0b0f0d;color:#fff;padding:14px 16px}.ti{font-size:21px;font-weight:700}.su{font-size:12px;color:#7fd1ae;margin-top:2px}
+#app{padding:10px 14px 48px}.sum{display:flex;gap:8px;margin:6px 0 10px}.sum div{flex:1;background:#fff;border:1px solid #e3e9ee;border-radius:10px;padding:8px;text-align:center;font-size:13px;color:#51657a}.sum b{display:block;font-size:22px;color:#0b0f0d}
+.card{background:#fff;border:1px solid #e3e9ee;border-radius:10px;padding:12px 14px;margin:8px 0}.row{display:flex;justify-content:space-between;align-items:baseline}.nm{font-size:15px;color:#51657a}.vl{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.st{display:inline-block;padding:2px 9px;border-radius:12px;font-size:12px;font-weight:700;margin-left:6px;vertical-align:middle}.R{background:#fde4e4;color:#b42323}.Y{background:#fff1cc;color:#8a5a00}.G{background:#dff5e8;color:#0b6b4a}
+.bar{position:relative;height:8px;background:#eef1f4;border-radius:4px;margin:14px 0 8px}.t{position:absolute;top:-4px;width:2px;height:16px}.tu{background:#e08a1e}.td{background:#3b6fd4}.px{position:absolute;top:-5px;width:12px;height:18px;margin-left:-5px;background:#0b0f0d;border-radius:3px}
+.sm{font-size:13px;color:#51657a}a{color:#0e6fd1}.hd{font-size:13px;color:#0e9f6e;font-weight:700;margin:14px 0 4px}
+</style></head><body><div class="top"><div class="ti">경계선 신호등</div><div class="su">내가 정한 선 위·아래 어디에 있는지 한눈에</div></div><div id="app">불러오는 중…</div><script>
+function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function fm(x,d,o){return o.pre+Number(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})+o.suf}
+function ev(o){var cr=[],un=[];o.up.forEach(function(l){if(o.v>l)cr.push({l:l,k:'up'});else un.push({l:l,k:'up'})});o.dn.forEach(function(l){if(o.v<l)cr.push({l:l,k:'dn'});else un.push({l:l,k:'dn'})});
+var near=null;un.forEach(function(x){var g=Math.abs(x.l/o.v-1);if(near==null||g<near.g)near={l:x.l,k:x.k,g:g}});var s=cr.length?'R':(near&&near.g<=0.03?'Y':'G');return{cr:cr,near:near,s:s}}
+function bar(o){var all=o.up.concat(o.dn).concat([o.v]);var lo=Math.min.apply(null,all),hi=Math.max.apply(null,all),pad=(hi-lo)*0.08||1;lo-=pad;hi+=pad;function p(x){return ((x-lo)/(hi-lo)*100).toFixed(1)}
+var h='<div class="bar">';o.up.forEach(function(l){h+='<i class="t tu" style="left:'+p(l)+'%"></i>'});o.dn.forEach(function(l){h+='<i class="t td" style="left:'+p(l)+'%"></i>'});return h+'<i class="px" style="left:'+p(o.v)+'%"></i></div>'}
+function line(x,o){return fm(x.l,o.d,o)+(x.k==='up'?'↑':'↓')}
+function card(o){var e=ev(o),lab={R:'선 넘음',Y:'근접',G:'여유'}[e.s];
+var h='<div class="card"><div class="row"><span class="nm">'+esc(o.n)+'<span class="st '+e.s+'">'+lab+'</span></span><span class="vl">'+fm(o.v,o.d,o)+'</span></div>'+bar(o);
+var t=[];if(e.cr.length)t.push('넘은 선: '+e.cr.map(function(x){return line(x,o)+' ('+(o.v/x.l-1>0?'+':'')+((o.v/x.l-1)*100).toFixed(1)+'%)'}).join(', '));
+if(e.near)t.push('가장 가까운 안 넘은 선: '+line(e.near,o)+' ('+(e.near.l/o.v-1>0?'+':'')+((e.near.l/o.v-1)*100).toFixed(1)+'%)');
+h+='<div class="sm">'+t.join('<br>')+'</div><div class="sm" style="margin-top:4px">'+esc(o.a)+' · <a href="'+esc(o.u)+'" target="_blank" rel="noopener">'+esc(o.s)+'</a></div></div>';return h}
+function render(D){var c={R:0,Y:0,G:0},h='',L=D.items.map(function(o){var e=ev(o);c[e.s]++;return o});
+h+='<div class="sum"><div><b>'+c.R+'</b>선 넘음</div><div><b>'+c.Y+'</b>근접(3%)</div><div><b>'+c.G+'</b>여유</div></div>';
+['R','Y','G'].forEach(function(s){var a=L.filter(function(o){return ev(o).s===s});if(a.length)h+='<div class="hd">'+{R:'선을 넘은 것',Y:'선에 가까운 것',G:'여유 있는 것'}[s]+'</div>'+a.map(card).join('')});
+h+='<div class="hd">정책금리 (변경이 있을 때만 확인)</div>'+D.pol.map(function(p){return '<div class="card"><div class="row"><span class="nm">'+esc(p.n)+'</span><span class="vl">'+esc(p.t)+'</span></div><div class="sm">'+esc(p.a)+' · <a href="'+esc(p.u)+'" target="_blank" rel="noopener">'+esc(p.s)+'</a></div></div>'}).join('');
+h+='<div class="sm" style="margin-top:14px">▮주황 눈금 = 위쪽 선(↑), 파랑 눈금 = 아래쪽 선(↓), 검은 막대 = 현재 위치예요. 값은 '+esc(D.updated)+' 기준으로 모았고 자동으로 갱신되지 않아요. 선은 분기마다 점검해요. 비트코인 점유율의 50·45·40% 선은 내려갈 때를 보는 선으로 해석했어요. 참고용이며 투자 권유가 아니에요.</div>';
+document.getElementById('app').innerHTML=h}
+fetch('signal_data.json?'+Date.now()).then(function(r){return r.json()}).then(render).catch(function(){document.getElementById('app').innerHTML='데이터를 불러오지 못했어요'});
+</script></body></html>
