@@ -42,6 +42,7 @@ return h+foot()}
 function det(o){var h='<button class="bk" data-back="1">‹ 목록으로</button><div class="hd">'+o.k+' · '+esc(o.n)+'</div><div class="card">'+band(o)+'<div class="'+vcls(o)+'">'+verdict(o)+'</div>'+(o.dcf?'':'<div class="warn">'+esc(o.why)+'</div>')+'</div>';
 h+='<div class="card"><table><tr><td>기준 FCF(최근 회계연도)</td><td class="num">'+(o.base==null?'-':'$'+f(o.base,1)+'B')+'</td></tr><tr><td>최근 12개월 FCF</td><td class="num">'+(o.ttm==null?'-':'$'+f(o.ttm,1)+'B')+'</td></tr><tr><td>시작 성장률</td><td class="num">'+f(o.g0,1)+'%</td></tr><tr><td colspan="2" class="sm">'+esc(o.gnote)+'</td></tr><tr><td>할인율(기본)</td><td class="num">'+f(o.ke,1)+'% (베타 '+f(o.beta,2)+')</td></tr><tr><td>주가가 담은 성장(역DCF)</td><td class="num">'+(o.rev==null?'-':f(o.rev,1)+'%')+'</td></tr><tr><td>PEG</td><td class="num">'+(o.peg==null?'-':f(o.peg,2))+'</td></tr><tr><td>ROE</td><td class="num">'+(o.roe==null?'-':f(o.roe,1)+'%')+'</td></tr><tr><td>연도별 FCF($B)</td><td class="num">'+o.cf.map(function(x){return f(x,1)}).join(' → ')+'</td></tr></table></div>';
 if(o.flags.length)h+='<div class="card warn">⚠ '+o.flags.map(esc).join('<br>')+'</div>';
+h+='<div class="card"><a href="stock.html#'+encodeURIComponent(o.k)+'">종목 한 화면으로 보기 ›</a></div>';
 return h+foot()}
 function render(){tabs();var a=document.getElementById('app');if(!V){a.innerHTML='불러오는 중…';return}
 if(sel){var o=V.rows.filter(function(x){return x.k===sel})[0];a.innerHTML=det(o);return}
