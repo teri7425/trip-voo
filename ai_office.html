@@ -10,7 +10,7 @@ h2{font-size:18px;margin:0 0 4px}.sub{font-size:15px;color:#64748b;margin-bottom
 .card{background:#fff;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:17px;line-height:1.55}.card h3{margin:0 0 4px;font-size:15px;color:#2563eb}
 .ap{padding:8px 0;border-bottom:1px solid #eef2f7}.ap:last-child{border-bottom:0}.ap .q{font-size:17px}.ap.d .q{color:#64748b}.bt{display:flex;gap:6px;margin-top:6px}.bt button{flex:1;border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:4px 0;font-size:12px;color:#0f172a}.bt button.s{color:#fff;font-weight:700;border-width:2px}.bt button.s승인{background:#16a34a;border-color:#15803d}.bt button.s반려{background:#dc2626;border-color:#b91c1c}.bt button.s보류{background:#d97706;border-color:#b45309}.stt{font-size:14px;margin-top:6px;color:#0f172a}.mm{width:100%;margin-top:6px;border:1px solid #cbd5e1;border-radius:8px;padding:5px 8px;font-size:14px}.snd{background:#0f172a;color:#fff;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:13px}.snd pre{white-space:pre-wrap;word-break:break-all;margin:6px 0;font:12px/1.5 inherit;color:#e2e8f0}.snd button{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:14px;width:100%}.snd .g{font-size:11px;color:#94a3b8;margin-top:6px}
 .note{font-size:11px;color:#64748b;margin-top:14px}.row{padding:6px 0;border-bottom:1px solid #eef2f7}
-</style></head><body>
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.app{display:block;text-align:center;text-decoration:none;color:#0f172a;font-size:13px;line-height:1.3}.app img{width:64px;height:64px;border-radius:15px;display:block;margin:0 auto 4px;background:#0b0f0d}.app b{display:block;font-size:13px}.app span{display:block;color:#64748b;font-size:11px}</style></head><body>
 <div class="top"><b>🏢 내 AI 오피스</b><span id="date"></span></div>
 <div class="wrap"><div id="bld"></div><div id="room"></div></div>
 <script>
@@ -33,6 +33,8 @@ function msg(){var s=st(),L=[];DATA.floors.forEach(function(f){f.ask.forEach(fun
 function box(){var m=msg(),e=$("snd");if(!e)return;e.innerHTML=m?'<b>부이에게 보낼 결재 내용</b><pre>'+esc(m)+'</pre><div class="g" id="sent">'+(window.__n||'')+'</div><button onclick="cp()">복사하기</button><div class="g" id="cpm">누르면 자동으로 전달돼요. 전달이 안 됐을 때만 복사해서 채팅에 붙여 넣어 주세요.</div>':'<b>부이에게 보낼 결재 내용</b><div class="g" id="sent">'+(window.__n||'')+'</div><div class="g">새로 고른 것이 없어요. 고르면 자동으로 전달되고, 전달이 안 되면 여기에 문장이 나와요.</div>'}
 function cp(){var t=msg(),m=$("cpm");function ok(){m.textContent="복사했어요. 부이와의 채팅에 붙여 넣어 보내 주세요.";clr()}function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(x){m.textContent="복사가 안 돼요. 위 글자를 눌러 직접 복사해 주세요."}document.body.removeChild(a)}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
 function list(a,empty){return a.length?a.map(function(x){return '<div class="row">'+esc(x)+'</div>'}).join(""):'<div class="row" style="color:#94a3b8">'+empty+'</div>'}
+var APPS=[["영어로 읽는 미국주식","공시·뉴스 영어 읽기","tenk.html","tenk_icon.jpg"],["적정가 비교","FCF 적정가 33종목","val.html","ic_val.jpg"],["종목 한 화면","적정가·ROE·뉴스","stock.html","ic_stock.jpg"],["경계선 신호등","12지표 선 위·아래","signal.html","ic_signal.jpg"],["ROE 검증기","10년 ROE 점검","roe3.html","ic_roe.jpg"],["유튜브 브리핑","47채널 매일 요약","sk.html","ic_sk.jpg"],["AI 매거진","평일 AI 브리핑","magazine.html","ic_mag.jpg"],["통역","한국어 ↔ English","interpreter.html","ic_interp.jpg"],["스페인 여행","일정·지도·플래너","index.html","ic_spain.jpg"]];
+function appsHtml(){return '<div class="card"><h3>우리의 앱 목록 ('+APPS.length+'개) · 누르면 열려요</h3><div class="apps">'+APPS.map(function(a){return '<a class="app" href="'+a[2]+'"><img src="'+a[3]+'" alt=""><b>'+esc(a[0])+'</b><span>'+esc(a[1])+'</span></a>'}).join('')+'</div></div>'}
 function draw(){
  $("date").textContent="보고 기준 "+DATA.updated;
  $("bld").innerHTML=DATA.floors.map(function(f){var p=pend(f);return '<button class="fl'+(cur===f.id?" on":"")+'" onclick="go(\''+f.id+'\')"><b>'+f.n+'F '+f.emoji+'</b>'+f.name+(p&&f.id!=="sec"?'<span class="bd">'+p+'</span>':"")+'</button>'}).join("");
@@ -46,6 +48,7 @@ function draw(){
   h+='</div>';
  } else {
   h+='<h2>'+f.emoji+' '+f.name+' · '+f.head+'</h2><div class="sub">'+f.role+'</div>';
+  if(f.id==="idea")h+=appsHtml();
   h+='<div class="card"><h3>오늘 한 일</h3>'+list(f.done,"아직 없어요")+'</div>';
   h+='<div class="card"><h3>내 결정이 필요한 일</h3>'+(f.ask.length?apHtml(f):'<div class="row" style="color:#94a3b8">없어요</div>')+'</div>';
   h+='<div class="card"><h3>다음에 할 일</h3>'+list(f.next,"없어요")+'</div>';
