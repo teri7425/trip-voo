@@ -1,0 +1,62 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>종목 한 화면</title><meta name="theme-color" content="#0b0f0d"><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#f6f8fa;color:#0b0f0d;font-size:16px;line-height:1.55}
+.top{background:#0b0f0d;color:#fff;padding:14px 16px}.ti{font-size:21px;font-weight:700}.su{font-size:12px;color:#7fd1ae;margin-top:2px}
+#app{padding:10px 14px 48px}input{width:100%;padding:11px 12px;font-size:16px;border:1px solid #cfd8e0;border-radius:8px;margin:6px 0 10px;background:#fff}
+.it{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #e3e9ee;border-radius:10px;padding:10px 12px;margin:6px 0}.it b{font-size:17px}.it small{color:#51657a;display:block;font-size:13px}.rt{text-align:right;font-size:13px;color:#51657a}
+.card{background:#fff;border:1px solid #e3e9ee;border-radius:10px;padding:12px 14px;margin:10px 0}.card h3{margin:0 0 6px;font-size:13px;color:#0e9f6e;letter-spacing:.3px}
+.hd{font-size:22px;font-weight:700;margin:8px 0 2px}.bk{border:0;background:none;color:#0e9f6e;font-size:15px;padding:6px 0}
+.g{color:#0e9f6e}.r{color:#d64545}.y{color:#b7791f}.sm{font-size:13px;color:#51657a}.warn{color:#8a5a00;background:#fff6dd;border-radius:8px;padding:8px 10px;font-size:14px}
+table{width:100%;border-collapse:collapse}td{padding:5px 0;border-bottom:1px solid #eef1f4;font-size:15px}td.num{text-align:right;font-variant-numeric:tabular-nums}
+.bd{position:relative;height:14px;background:#eef1f4;border-radius:7px;margin:12px 0 8px}.rg{position:absolute;top:0;bottom:0;background:#bfe8d6;border-radius:7px}.mk{position:absolute;top:-4px;width:3px;height:22px;background:#0b0f0d}.mk.px{background:#d64545;width:4px}
+.sp{display:flex;align-items:flex-end;gap:3px;height:48px}.sp i{flex:1;display:block;border-radius:2px}.yr{display:flex;justify-content:space-between;font-size:11px;color:#6b7c8d}
+.ch{display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border-radius:12px;background:#e6f6ef;color:#0b6b4a;font-size:13px}
+.say{border:1px solid #0b0f0d;background:#fff;border-radius:6px;padding:3px 9px;font-size:13px;margin-left:6px}.en{font-family:Georgia,serif;font-size:17px}
+details{border-top:1px solid #eef1f4;padding:6px 0}summary{font-family:Georgia,serif;font-size:15px}a{color:#0e6fd1}
+</style></head><body><div class="top"><div class="ti">종목 한 화면</div><div class="su">적정가 · ROE · 뉴스 · 영어 문장을 한 종목씩</div></div><div id="app">불러오는 중…</div><script>
+var V=null,R=null,N=null,S=null,sel=null,q='',SAY=[];
+var CR={2:'빅테크·AI',4:'ROE·PEG·FCF',5:'고성장 섹터',7:'DCF 저평가'};
+function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function f(x,d){return x==null?'-':Number(x).toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+function nm(s){return String(s||'').replace(/\s*\/.*$/,'')}
+function vrow(k){if(!V)return null;for(var i=0;i<V.rows.length;i++)if(V.rows[i].k===k)return V.rows[i];return null}
+function all(){var seen={},out=[];function add(k,n){if(!seen[k]){seen[k]=1;out.push({k:k,n:n})}}
+if(V)V.rows.forEach(function(o){add(o.k,o.n)});if(R)Object.keys(R.stocks).forEach(function(k){add(k,nm(R.stocks[k].n))});if(N)Object.keys(N.stocks).forEach(function(k){add(k,k)});return out}
+function up(o){return o&&o.dcf?o.price/o.dcf['기본']-1:null}
+function listv(){var h='<input id="q" placeholder="종목 코드나 이름 검색" value="'+esc(q)+'">',c=0;
+all().forEach(function(x){var s=(x.k+' '+x.n).toUpperCase();if(q&&s.indexOf(q.toUpperCase())<0)return;c++;var o=vrow(x.k),u=up(o),tag='';
+if(o)tag+='겹침 '+o.hit.length+'개';if(u!=null)tag+=' · 기본 적정가 대비 <span class="'+(u>0.1?'r':(u<-0.1?'g':'y'))+'">'+(u>0?'+':'')+Math.round(u*100)+'%</span>';
+var ex=(N&&N.stocks[x.k]?' 📰':'')+(S&&S.some(function(c){return c.tk===x.k})?' 🔤':'');
+h+='<div class="it" data-k="'+esc(x.k)+'"><div><b>'+esc(x.k)+'</b><small>'+esc(x.n)+ex+'</small></div><div class="rt">'+tag+'</div></div>'});
+if(!c)h+='<div class="sm">맞는 종목이 없어요.</div>';
+return h+'<div class="sm">📰 뉴스 있음 · 🔤 영어 문장 있음. 겹침은 내가 정한 기준 4가지(빅테크·AI, ROE·PEG·FCF, 고성장 섹터, DCF 저평가) 중 맞는 수예요.</div>'+foot()}
+function band(o){var d=o.dcf;var lo=Math.min(d['보수'],o.price)*0.92,hi=Math.max(d['낙관'],o.price)*1.08;function p(x){return (x-lo)/(hi-lo)*100}
+return '<div class="bd"><div class="rg" style="left:'+p(d['보수']).toFixed(1)+'%;width:'+(p(d['낙관'])-p(d['보수'])).toFixed(1)+'%"></div><div class="mk" style="left:'+p(d['기본']).toFixed(1)+'%"></div><div class="mk px" style="left:'+p(o.price).toFixed(1)+'%"></div></div><div class="sm">초록 띠 = 보수~낙관 범위, 검은 선 = 기본, 빨간 선 = 현재가</div><div style="margin-top:6px">보수 $'+f(d['보수'])+' · 기본 $'+f(d['기본'])+' · 낙관 $'+f(d['낙관'])+'<br>현재가 $'+f(o.price,2)+'</div>'}
+function verdict(o){var d=o.dcf,u=up(o),t,c;if(o.price>d['낙관']){t='현재가가 낙관 시나리오보다도 높아요.';c='r'}else if(o.price<d['보수']){t='현재가가 보수 시나리오보다도 낮아요.';c='g'}else{t='현재가가 보수~낙관 범위 안에 있어요. 기본 적정가보다 '+(u>0?Math.round(u*100)+'% 높아요.':Math.round(-u*100)+'% 낮아요.');c=u>0.1?'r':(u<-0.1?'g':'y')}
+return '<div class="'+c+'" style="font-weight:700;margin-top:8px">'+t+'</div>'}
+function roeBars(d){var v=d.r.filter(function(x){return x!=null}).sort(function(a,b){return a-b}),md=v.length?v[Math.floor(v.length/2)]:null,h='<div class="sp">';
+d.r.forEach(function(x){var ht=x==null?2:Math.max(2,Math.min(46,Math.round(Math.abs(x)/2.5)));h+='<i title="'+(x==null?'-':x)+'%" style="height:'+ht+'px;background:'+(x==null?'#d0d5db':(x>=15?'#0e9f6e':'#8a94a0'))+'"></i>'});
+return h+'</div><div class="yr"><span>'+(d.l-9)+'</span><span>'+d.l+'</span></div><div class="sm">초록 = ROE 15% 이상 · 최근 '+(d.r[9]==null?'-':d.r[9]+'%')+' · 10년 중간값 '+(md==null?'-':md+'%')+'</div>'}
+function foot(){return '<div class="sm" style="margin-top:14px">참고용 추정이에요. 투자 권유가 아니에요. 가격과 적정가는 '+(V?V.asof:'-')+' 기준이고, 자동으로 갱신되지 않아요. 자료: stockanalysis.com, SEC 공시, 부이 계산.</div>'}
+function det(k){var o=vrow(k),r=R&&R.stocks[k],n=N&&N.stocks[k],h='<button class="bk" data-back="1">‹ 목록으로</button><div class="hd">'+esc(k)+' · '+esc(o?o.n:(r?nm(r.n):k))+'</div>';
+var px=o?o.price:(n?n.px:(r?r.p:null));h+='<div class="sm">가격 $'+f(px,2)+(o?' ('+esc(V.asof)+')':'')+(o?' · 시총 '+(o.mcap>=1000?f(o.mcap/1000,2)+'조 달러':f(o.mcap*10)+'억 달러'):'')+'</div>';
+if(o){h+='<div class="card"><h3>적정가 (FCF DCF)</h3>';if(o.dcf){h+=band(o)+verdict(o)}else h+='<div class="warn">'+esc(o.why||'적정가를 계산하지 못했어요.')+'</div>';
+if(o.flags&&o.flags.length)h+='<div class="warn" style="margin-top:8px">⚠ '+o.flags.map(esc).join('<br>')+'</div>';h+='</div>';
+h+='<div class="card"><h3>기준 겹침 '+o.hit.length+'개</h3>'+(o.hit.length?o.hit.map(function(c){return '<span class="ch">'+esc(CR[c]||c)+'</span>'}).join(''):'<span class="sm">8가지 기준 중 값이 있는 것에서는 걸린 게 없어요.</span>')+'<div class="sm" style="margin-top:6px">모닝스타 해자, 글래스도어, 5인 위원회는 값을 못 구해 세지 못했어요.</div></div>';
+h+='<div class="card"><h3>숫자</h3><table><tr><td>ROE</td><td class="num">'+(o.roe==null?'-':f(o.roe,1)+'%')+'</td></tr><tr><td>선행 PER</td><td class="num">'+(o.fpe==null?'-':f(o.fpe,1)+'배')+'</td></tr><tr><td>PEG</td><td class="num">'+(o.peg==null?'-':f(o.peg,2))+'</td></tr><tr><td>FCF 수익률</td><td class="num">'+(o.fcfy==null?'-':f(o.fcfy,1)+'%')+'</td></tr><tr><td>주가가 담은 성장(역DCF)</td><td class="num">'+(o.rev==null?'-':f(o.rev,1)+'%')+'</td></tr></table></div>'}
+if(r){h+='<div class="card"><h3>ROE 10년 ('+esc(R.updated)+' 갱신)</h3>'+roeBars(r)+'<div class="sm" style="margin-top:6px">순이익률 '+(r.m==null?'-':r.m+'%')+' · 자산/자본 '+(r.v==null?'-':r.v+'배')+' · 자본 0 이하 '+r.q+'년 · PER '+(r.pe==null?'-':r.pe)+' · 52주 위치 '+r.pos+'%</div></div>'}
+if(n){var si=SAY.length;SAY.push(n.en);h+='<div class="card"><h3>📰 뉴스 ('+esc(n.date)+' 기준)</h3><b>'+esc(n.hl)+'</b> <span class="'+(n.chg>=0?'g':'r')+'">'+(n.chg>0?'+':'')+f(n.chg,2)+'%</span><p>'+esc(n.why)+'</p><div class="en">'+esc(n.en)+'<button class="say" data-s="'+si+'">🔊</button></div><div>'+esc(n.ko)+'</div>';
+if(n.w&&n.w.length)h+='<div class="sm" style="margin-top:4px">'+n.w.map(function(w){return esc(w[0])+' = '+esc(w[1])}).join(' · ')+'</div>';
+if(n.src&&n.src.length)h+='<div class="sm" style="margin-top:6px">출처: '+n.src.filter(function(s){return String(s[1]).indexOf('https://')===0}).map(function(s){return '<a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>'}).join(' · ')+'</div>';h+='</div>'}
+var ss=S?S.filter(function(c){return c.tk===k}):[];
+if(ss.length){h+='<div class="card"><h3>🔤 공시 영어 문장 '+ss.length+'개</h3>';ss.forEach(function(c){var si=SAY.length;SAY.push(c.en);h+='<details><summary>'+esc(c.en)+'</summary><div style="margin-top:4px"><button class="say" data-s="'+si+'" style="margin:0 0 4px">🔊 듣기</button><div>'+esc(c.ko)+'</div><div class="sm">'+esc(c.mean||'')+'</div></div></details>'});h+='<div style="margin-top:8px"><a href="tenk.html">영어로 읽는 미국주식에서 연습하기 ›</a></div></div>'}
+h+='<div class="card sm"><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK='+encodeURIComponent(k)+'&type=10-K" target="_blank" rel="noopener">SEC 공시 보기 ↗</a> · <a href="val.html">적정가 비교</a> · <a href="roe3.html">ROE 검증기</a></div>';
+return h+foot()}
+function render(){var a=document.getElementById('app');if(!V&&!R){a.innerHTML='데이터를 불러오지 못했어요';return}SAY=[];a.innerHTML=sel?det(sel):listv();if(!sel){var i=document.getElementById('q');if(i&&q){i.focus();i.setSelectionRange(q.length,q.length)}}}
+function say(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=0.9;speechSynthesis.speak(u)}catch(e){}}
+function hash(){var h=decodeURIComponent(location.hash.replace('#','')).toUpperCase();sel=null;if(h){all().forEach(function(x){if(x.k.toUpperCase()===h)sel=x.k})}}
+document.addEventListener('click',function(e){var t=e.target;while(t&&t!==document){if(t.getAttribute){if(t.getAttribute('data-s')){say(SAY[+t.getAttribute('data-s')]);return}if(t.getAttribute('data-back')){location.hash='';sel=null;render();window.scrollTo(0,0);return}if(t.getAttribute('data-k')){location.hash=t.getAttribute('data-k');sel=t.getAttribute('data-k');render();window.scrollTo(0,0);return}}t=t.parentNode}});
+document.addEventListener('input',function(e){if(e.target.id==='q'){q=e.target.value;render()}});
+window.addEventListener('hashchange',function(){hash();render()});
+function jf(u){return fetch(u+'?'+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})}
+Promise.all([jf('val_data.json'),jf('roe_data.json'),jf('news_data.json'),fetch('tenk.html?'+Date.now()).then(function(r){return r.text()}).then(function(t){var a=t.indexOf('var D=')+6,b=t.indexOf(';var KEY');return JSON.parse(t.slice(a,b))}).catch(function(){return null})]).then(function(a){V=a[0];R=a[1];N=a[2];S=a[3];hash();render()});
+</script></body></html>
