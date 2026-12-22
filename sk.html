@@ -2,7 +2,7 @@
 function S(g){var a=g.ch.slice();if(g.i=="eco")a.sort(function(x,y){return sc(y)-sc(x)});return a}
 function go(){var G=D.g[I],h="";document.getElementById("tb").innerHTML=D.g.map(function(g,i){return'<span class="'+(i==I?"on":"")+'" onclick="I='+i+';go()">'+e(g.n)+"</span>"}).join("");
 if(G.i=="eco")h+='<div class="c k"><b>오늘의 핵심 메시지 ('+D.u+')</b><br>'+e(D.core)+"</div>";
-S(G).forEach(function(c,i){var q=c.l=="제목만"?"y":"";var m=c.k?" · 점수 "+sc(c).toFixed(1):"";
+S(G).forEach(function(c,i){var q=(c.l=="제목만"||c.l=="기사 기준")?"y":"";var m=c.k?" · 점수 "+sc(c).toFixed(1):"";
 h+='<div class="c"><b><span class="r">'+(i+1)+"</span>"+e(c.n)+'</b><span class="b '+q+'">'+e(c.l)+'</span><div class="g">구독자 '+e(c.s)+m+'</div><div class="g"><a href="https://www.youtube.com/watch?v='+c.v+'" target="_blank">'+e(c.t)+'</a></div><div class="m">'+e(c.c)+"</div>"+(c.p.length?"<details><summary>주요 내용</summary><ul>"+L(c.p)+"</ul>":"<details><summary>더 보기</summary>")+(c.x?'<div class="x">확인 필요: '+e(c.x)+"</div>":"")+"</details></div>"});
 h+='<div class="c"><button onclick="cp()">이 그룹 요약 복사</button> <span id="o" class="g"></span></div><div class="g">Top5는 구독자 수와 최근 조회수를 참고한 부이의 판단이에요. 경제 점수는 내 돈 영향×0.5+시급성×0.3+확실성×0.2예요. 투자 권유가 아니고, 건강·법률·세금 내용은 일반 정보라 전문가 상담을 대신하지 않아요.</div>';
 document.getElementById("a").innerHTML=h}
